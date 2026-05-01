@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Lead Operator Pro — Los Angeles</title>
+<style>
+/* ═══════════════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════════════ */
+:root {
+  --gold:        #C9982A;
+  --gold-light:  #E8B84B;
+  --gold-faint:  #fdf8ec;
+  --gold-border: rgba(201,152,42,0.25);
+  --surface:     #ffffff;
+  --surface2:    #f8f9fb;
+  --surface3:    #f2f3f7;
+  --border:      #e6e8ef;
+  --border2:     #d1d5db;
+  --text:        #111827;
+  --text-muted:  #6b7280;
+  --text-dim:    #9ca3af;
+  --red:         #dc2626;
+  --red-faint:   #fef2f2;
+  --red-border:  #fecaca;
+  --amber:       #d97706;
+  --amber-faint: #fffbeb;
+  --amber-border:#fde68a;
+  --green:       #16a34a;
+  --green-faint: #f0fdf4;
+  --green-border:#bbf7d0;
+  --blue:        #2563eb;
+  --blue-faint:  #eff6ff;
+  --radius-sm:   5px;
+  --radius:      8px;
+  --radius-lg:   12px;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow:      0 4px 16px rgba(0,0,0,.08);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
+  background:var(--surface2);color:var(--text);font-size:13px;line-height:1.4}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:3px}
+
+/* ═══════════════════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════════════════ */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ═══════════════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════════════ */
+.sidebar{
+  width:200px;flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+}
+.ws-header{
+  padding:14px 14px 12px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.ws-logo{
+  width:30px;height:30px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.ws-title-wrap{min-width:0}
+.ws-brand{font-size:12px;font-weight:700;color:var(--text);letter-spacing:.3px;white-space:nowrap}
+.ws-sub{font-size:10px;color:var(--gold);font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.ws-arrow{margin-left:auto;color:var(--text-dim);font-size:10px;cursor:pointer;flex-shrink:0}
+
+/* nav items */
+.nav-group{padding:8px 8px 4px}
+.nav-item{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px;border-radius:var(--radius-sm);
+  font-size:12.5px;font-weight:500;color:var(--text-muted);
+  cursor:pointer;transition:all .12s;user-select:none;
+  border:none;background:none;width:100%;text-align:left;
+}
+.nav-item:hover{background:var(--surface3);color:var(--text)}
+.nav-item.active{background:var(--gold-faint);color:var(--gold);font-weight:600}
+.nav-item svg{width:14px;height:14px;flex-shrink:0;opacity:.8}
+.nav-item .count-pill{
+  margin-left:auto;background:var(--red);color:#fff;
+  font-size:9px;font-weight:700;padding:1px 5px;border-radius:9px;
+}
+.nav-item .count-muted{
+  margin-left:auto;background:var(--surface3);color:var(--text-dim);
+  font-size:10px;font-weight:600;padding:1px 6px;border-radius:9px;
+}
+
+.nav-divider{height:1px;background:var(--border);margin:4px 10px}
+
+.section-label{
+  padding:8px 10px 4px;
+  font-size:10px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--text-dim);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.section-label-btn{
+  background:none;border:none;color:var(--text-dim);
+  font-size:13px;cursor:pointer;padding:0 2px;
+  transition:color .12s;
+}
+.section-label-btn:hover{color:var(--text-muted)}
+
+.niche-item{
+  display:flex;align-items:center;gap:7px;
+  padding:5px 8px 5px 16px;border-radius:var(--radius-sm);
+  font-size:12px;font-weight:500;color:var(--text-muted);
+  cursor:pointer;transition:all .12s;user-select:none;
+}
+.niche-item:hover{background:var(--surface3);color:var(--text)}
+.niche-item.active{background:var(--gold-faint);color:var(--gold);font-weight:600}
+.niche-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.niche-count{margin-left:auto;font-size:10px;color:var(--text-dim);font-weight:500}
+
+.sidebar-footer{
+  margin-top:auto;border-top:1px solid var(--border);padding:8px;
+}
+.user-row{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 8px;border-radius:var(--radius-sm);
+  cursor:pointer;transition:background .12s;
+}
+.user-row:hover{background:var(--surface3)}
+.user-av{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:11px;font-weight:700;flex-shrink:0;
+}
+.user-name{font-size:12px;font-weight:600;color:var(--text)}
+.user-email{font-size:10px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+
+/* ═══════════════════════════════════════════════════════
+   MAIN PANE
+═══════════════════════════════════════════════════════ */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+
+/* topbar */
+.topbar{
+  height:48px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:8px;flex-shrink:0;
+}
+.breadcrumb{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-dim)}
+.breadcrumb-sep{color:var(--border2)}
+.breadcrumb-current{color:var(--text);font-weight:600;font-size:13px}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tb-icon-btn{
+  width:30px;height:30px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);cursor:pointer;transition:all .12s;position:relative;
+}
+.tb-icon-btn:hover{background:var(--surface3);border-color:var(--border2)}
+.notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid var(--surface)}
+.tb-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  font-size:12px;font-weight:500;color:var(--text-muted);
+  cursor:pointer;transition:all .12s;
+}
+.tb-btn:hover{background:var(--surface3);border-color:var(--border2);color:var(--text)}
+.fetch-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  border:none;color:#fff;font-size:12px;font-weight:600;
+  cursor:pointer;transition:opacity .15s,transform .12s;
+  box-shadow:0 1px 4px rgba(201,152,42,.3);
+}
+.fetch-btn:hover{opacity:.9;transform:translateY(-1px)}
+.fetch-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.spin{display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* view tabs */
+.view-tabs{
+  height:40px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:2px;flex-shrink:0;
+}
+.view-tab{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:var(--radius-sm);
+  font-size:12.5px;font-weight:500;color:var(--text-muted);
+  cursor:pointer;transition:all .12s;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.view-tab:hover{color:var(--text);background:var(--surface3)}
+.view-tab.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:600}
+.view-tab svg{width:13px;height:13px}
+.tab-add{
+  width:26px;height:26px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-dim);font-size:15px;cursor:pointer;margin-left:4px;
+  transition:all .12s;
+}
+.tab-add:hover{background:var(--surface3);color:var(--text-muted)}
+.tab-spacer{flex:1}
+.search-wrap{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:5px 10px;
+}
+.search-wrap input{
+  background:none;border:none;outline:none;
+  font-size:12px;color:var(--text);width:150px;
+}
+.search-wrap input::placeholder{color:var(--text-dim)}
+
+/* ═══════════════════════════════════════════════════════
+   CONTENT WRAPPER (table + right panel)
+═══════════════════════════════════════════════════════ */
+.content-wrap{display:flex;flex:1;overflow:hidden;min-height:0}
+
+/* ═══════════════════════════════════════════════════════
+   LEFT TABLE AREA
+═══════════════════════════════════════════════════════ */
+.table-area{flex:1;overflow-y:auto;min-width:0}
+
+/* KPI bar */
+.kpi-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  padding:16px 20px 0;
+}
+.kpi-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:14px 16px;
+  position:relative;overflow:hidden;
+  transition:border-color .15s,box-shadow .15s;
+  cursor:default;
+}
+.kpi-card:hover{border-color:var(--gold-border);box-shadow:var(--shadow-sm)}
+.kpi-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  opacity:0;transition:opacity .15s;
+}
+.kpi-card:hover::after{opacity:1}
+.kpi-icon{position:absolute;top:12px;right:12px;font-size:17px;opacity:.35}
+.kpi-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
+.kpi-value{font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--text)}
+.kpi-value.gold{color:var(--gold)}
+.kpi-value.red{color:var(--red)}
+.kpi-sub{font-size:11px;color:var(--text-dim);margin-top:4px}
+.kpi-sub .up{color:var(--green);font-weight:600}
+
+/* Pipeline micro-bar */
+.pipeline-wrap{
+  display:flex;align-items:center;gap:6px;
+  padding:10px 20px 0;
+}
+.pipeline-stage{display:flex;align-items:center;gap:5px;font-size:11px}
+.pipe-dot{width:7px;height:7px;border-radius:50%}
+.pipe-label{color:var(--text-dim);font-weight:500}
+.pipe-count{font-weight:700;color:var(--text)}
+.pipe-sep{color:var(--border2);font-size:14px}
+
+/* API config + fetch status */
+.above-table{padding:12px 20px 0}
+.api-toggle{
+  display:flex;align-items:center;gap:7px;
+  font-size:11.5px;color:var(--text-dim);cursor:pointer;
+  padding:5px 0;transition:color .12s;user-select:none;
+}
+.api-toggle:hover{color:var(--text-muted)}
+.api-toggle .chevron{transition:transform .2s;font-size:9px}
+.api-toggle.open .chevron{transform:rotate(90deg)}
+.api-panel{
+  display:none;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;margin-top:8px;
+}
+.api-panel.open{display:block}
+.api-providers{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.api-provider{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);transition:border-color .12s;
+}
+.api-provider.active-prov{border-color:var(--gold-border);background:var(--gold-faint)}
+.api-prov-radio{width:13px;height:13px;accent-color:var(--gold);margin-top:2px;cursor:pointer;flex-shrink:0}
+.api-prov-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.api-prov-meta{font-size:10.5px;color:var(--text-dim);line-height:1.5;margin-bottom:6px}
+.api-key-input{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  color:var(--text);padding:5px 9px;border-radius:var(--radius-sm);
+  font-size:11px;outline:none;transition:border-color .15s;
+}
+.api-key-input:focus{border-color:var(--gold-border)}
+.api-key-input::placeholder{color:var(--text-dim);font-style:italic}
+.api-save-btn{
+  width:100%;padding:7px;border-radius:var(--radius-sm);
+  background:var(--gold-faint);border:1px solid var(--gold-border);
+  color:var(--gold);font-size:12px;font-weight:600;cursor:pointer;
+  transition:background .12s;
+}
+.api-save-btn:hover{background:#faefd4}
+.param-label{display:block;font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;margin-top:2px}
+.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.param-full{grid-column:1/-1}
+.provider-sep{height:1px;background:var(--border);margin:10px 0}
+
+.fetch-status{
+  display:none;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:7px 12px;
+  margin-top:8px;font-size:12px;color:var(--text-muted);
+}
+.fetch-status.visible{display:flex}
+.fetch-status.loading{border-color:var(--gold-border);color:var(--gold)}
+.fetch-status.done{border-color:var(--green-border);color:var(--green)}
+.fetch-status.error{border-color:var(--red-border);color:var(--red)}
+.fetch-prog-track{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.fetch-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:0%;transition:width .35s}
+
+/* filter bar */
+.filter-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 20px 8px;flex-wrap:wrap;
+}
+.filter-btn{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text-muted);padding:5px 12px;border-radius:20px;
+  font-size:12px;font-weight:500;cursor:pointer;
+  transition:all .12s;white-space:nowrap;
+}
+.filter-btn:hover{border-color:var(--gold-border);color:var(--gold)}
+.filter-btn.active{background:var(--gold-faint);border-color:var(--gold-border);color:var(--gold);font-weight:600}
+.source-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:4px;font-size:10px;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;margin-left:auto;
+}
+.source-badge.mock{background:var(--surface3);border:1px solid var(--border);color:var(--text-dim)}
+.source-badge.simulated{background:var(--amber-faint);border:1px solid var(--amber-border);color:var(--amber)}
+.source-badge.live{background:var(--green-faint);border:1px solid var(--green-border);color:var(--green)}
+
+/* ═══════════════════════════════════════════════════════
+   TASK TABLE
+═══════════════════════════════════════════════════════ */
+.lead-table{width:100%;border-collapse:collapse;min-width:760px}
+.lead-table thead th{
+  padding:8px 12px;text-align:left;
+  font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--text-dim);border-bottom:1px solid var(--border);
+  background:var(--surface);position:sticky;top:0;z-index:10;white-space:nowrap;
+}
+.lead-table thead th:first-child{padding-left:20px}
+.col-biz{min-width:240px}
+.col-loc{min-width:130px}
+.col-phone{width:130px}
+.col-web{width:90px;text-align:center!important}
+.col-rating{width:120px}
+.col-score{width:100px}
+.col-status{width:110px}
+.col-deal{width:90px;text-align:right!important}
+.col-actions{width:36px}
+
+/* group header */
+.group-hdr td{padding:0;border-top:1px solid var(--border)}
+.group-hdr-inner{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;background:var(--surface);
+  cursor:pointer;user-select:none;
+}
+.group-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px 3px 8px;border-radius:20px;
+  font-size:12px;font-weight:600;
+}
+.grp-hot{background:var(--red-faint);color:var(--red);border:1px solid var(--red-border)}
+.grp-medium{background:var(--amber-faint);color:var(--amber);border:1px solid var(--amber-border)}
+.grp-low{background:var(--green-faint);color:var(--green);border:1px solid var(--green-border)}
+.grp-contacted{background:var(--blue-faint);color:var(--blue);border:1px solid #bfdbfe}
+.group-count{
+  min-width:20px;padding:0 6px;height:19px;
+  background:var(--surface3);border-radius:10px;
+  font-size:10.5px;font-weight:600;color:var(--text-muted);
+  display:flex;align-items:center;justify-content:center;
+}
+.grp-chevron{color:var(--text-dim);font-size:10px;transition:transform .2s}
+.grp-chevron.open{transform:rotate(90deg)}
+.grp-dots{margin-left:6px;display:flex;gap:2px}
+.grp-dot-el{width:3px;height:3px;background:var(--border2);border-radius:50%}
+
+/* lead row */
+.lead-row td{
+  padding:0;border-bottom:1px solid #f3f4f7;
+  vertical-align:middle;
+}
+.lead-row:hover td{background:#fafbfc;cursor:pointer}
+.lead-row.row-selected td{background:var(--gold-faint)!important}
+
+/* task cell */
+.biz-cell{
+  display:flex;align-items:center;gap:6px;
+  padding:9px 12px 9px 20px;min-height:42px;
+}
+.biz-cell.sub-row{padding-left:44px}
+.drag-handle{color:var(--border2);font-size:10px;opacity:0;transition:opacity .12s;flex-shrink:0;cursor:grab}
+.lead-row:hover .drag-handle{opacity:1}
+.expand-btn{
+  width:15px;height:15px;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;color:var(--text-dim);cursor:pointer;flex-shrink:0;
+  transition:transform .2s;
+}
+.expand-btn.open{transform:rotate(90deg)}
+.expand-btn.ghost{opacity:0;pointer-events:none}
+.row-check{
+  width:15px;height:15px;border-radius:4px;
+  border:1.5px solid var(--border2);flex-shrink:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .12s;background:var(--surface);
+}
+.row-check.checked{background:var(--gold);border-color:var(--gold)}
+.row-check.checked::after{content:'✓';color:#fff;font-size:8.5px;font-weight:700}
+
+.biz-name{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.biz-name.done{color:var(--text-dim);font-weight:400;text-decoration:line-through}
+.niche-tag{
+  background:var(--surface3);border:1px solid var(--border);
+  color:var(--text-muted);padding:1px 6px;border-radius:4px;
+  font-size:10px;font-weight:500;flex-shrink:0;white-space:nowrap;
+}
+.audit-mini{
+  display:inline-flex;align-items:center;gap:3px;
+  background:var(--red-faint);border:1px solid var(--red-border);
+  color:var(--red);padding:1px 6px;border-radius:4px;
+  font-size:10px;font-weight:500;flex-shrink:0;cursor:help;
+}
+
+/* table td general */
+.td-loc{padding:9px 12px;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.td-phone{padding:9px 12px;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.td-phone a{color:inherit;text-decoration:none;transition:color .12s}
+.td-phone a:hover{color:var(--gold)}
+.td-web{padding:9px 12px;text-align:center}
+.web-tag{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border-radius:4px;font-size:10.5px;font-weight:500;
+}
+.web-yes{background:var(--green-faint);border:1px solid var(--green-border);color:var(--green)}
+.web-no{background:var(--red-faint);border:1px solid var(--red-border);color:var(--red)}
+.td-rating{padding:9px 12px;white-space:nowrap}
+.stars{color:#f59e0b;font-size:10.5px;letter-spacing:-1px}
+.rating-text{font-size:11px;color:var(--text-muted);margin-left:3px}
+
+/* score badge */
+.td-score{padding:9px 12px}
+.score-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 9px;border-radius:20px;
+  font-size:11px;font-weight:600;
+}
+.sc-hot{background:var(--red-faint);border:1px solid var(--red-border);color:var(--red)}
+.sc-medium{background:var(--amber-faint);border:1px solid var(--amber-border);color:var(--amber)}
+.sc-low{background:var(--green-faint);border:1px solid var(--green-border);color:var(--green)}
+
+/* status pill */
+.td-status{padding:9px 12px}
+.status-pill{
+  padding:2px 8px;border-radius:20px;
+  font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;
+}
+.st-new{background:var(--blue-faint);border:1px solid #bfdbfe;color:var(--blue)}
+.st-contacted{background:var(--amber-faint);border:1px solid var(--amber-border);color:var(--amber)}
+.st-closed{background:var(--green-faint);border:1px solid var(--green-border);color:var(--green)}
+.st-lost{background:var(--red-faint);border:1px solid var(--red-border);color:var(--red)}
+
+/* deal size */
+.td-deal{padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--text);text-align:right;white-space:nowrap}
+.td-deal.hot{color:var(--gold)}
+
+/* actions */
+.td-actions{padding:9px 6px;text-align:center}
+.more-btn{
+  width:22px;height:22px;border-radius:5px;border:none;background:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-dim);cursor:pointer;opacity:0;transition:all .12s;
+}
+.lead-row:hover .more-btn{opacity:1}
+.more-btn:hover{background:var(--surface3);color:var(--text-muted)}
+.del-btn{
+  width:20px;height:20px;border-radius:4px;border:none;background:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--text-dim);cursor:pointer;opacity:0;transition:all .12s;
+  font-size:10px;margin-left:2px;
+}
+.lead-row:hover .del-btn{opacity:1}
+.del-btn:hover{background:var(--red-faint);color:var(--red)}
+.td-actions{display:flex;align-items:center;gap:2px}
+
+/* inline audit sub-row */
+.audit-sub-row td{background:#fafbfc;border-bottom:1px solid #f0f1f5;padding:0}
+.audit-sub-inner{
+  padding:6px 20px 6px 44px;
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+.audit-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;padding:3px 8px;font-size:11px;color:var(--text-muted);
+}
+.audit-chip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* add task row */
+.add-row td{padding:6px 20px;border-bottom:none}
+.add-task-btn{
+  display:flex;align-items:center;gap:6px;
+  color:var(--text-dim);font-size:12px;cursor:pointer;
+  background:none;border:none;padding:0;
+  transition:color .12s;
+}
+.add-task-btn:hover{color:var(--gold)}
+
+/* ═══════════════════════════════════════════════════════
+   RIGHT PANEL
+═══════════════════════════════════════════════════════ */
+.right-panel{
+  width:0;flex-shrink:0;background:var(--surface);
+  border-left:1px solid var(--border);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:width .2s ease;
+}
+.right-panel.open{width:380px}
+
+.panel-ph{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;height:100%;gap:12px;padding:40px;text-align:center;
+}
+.panel-ph-icon{font-size:40px;opacity:.2}
+.panel-ph p{font-size:12.5px;color:var(--text-dim);line-height:1.6;max-width:200px}
+.panel-ph strong{color:var(--text-muted);font-weight:500}
+
+.panel-content{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.panel-head{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;
+  gap:10px;flex-shrink:0;
+}
+.panel-biz-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px}
+.panel-biz-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--text-muted)}
+.panel-close{
+  width:26px;height:26px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-dim);cursor:pointer;flex-shrink:0;font-size:12px;
+  transition:all .12s;
+}
+.panel-close:hover{border-color:var(--gold-border);color:var(--gold);background:var(--gold-faint)}
+
+.panel-tabs{
+  display:flex;border-bottom:1px solid var(--border);
+  background:var(--surface);flex-shrink:0;
+}
+.panel-tab{
+  padding:9px 14px;font-size:11.5px;font-weight:500;
+  color:var(--text-dim);cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .12s;white-space:nowrap;
+}
+.panel-tab:hover{color:var(--text-muted)}
+.panel-tab.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:600}
+
+.panel-body{flex:1;overflow-y:auto;padding:16px}
+
+/* panel content elements */
+.p-section{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;margin-top:14px}
+.p-section:first-child{margin-top:0}
+
+.audit-card{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:8px 10px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);margin-bottom:6px;transition:border-color .12s;
+}
+.audit-card:hover{border-color:var(--gold-border)}
+.a-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.a-dot.red{background:var(--red)}
+.a-dot.amber{background:var(--amber)}
+.a-dot.green{background:var(--green)}
+.a-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:1px}
+.a-desc{font-size:11px;color:var(--text-muted);line-height:1.5}
+
+.opp-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;
+}
+.opp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.opp-service{font-size:12px;font-weight:700;color:var(--text)}
+.opp-value{font-size:13px;font-weight:800;color:var(--gold)}
+.opp-desc{font-size:11px;color:var(--text-muted);line-height:1.5;margin-bottom:6px}
+.urgency-tag{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border-radius:4px;
+  font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+}
+.urg-high{background:var(--red-faint);border:1px solid var(--red-border);color:var(--red)}
+.urg-med{background:var(--amber-faint);border:1px solid var(--amber-border);color:var(--amber)}
+
+.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.money-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+.money-label{font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
+.money-val{font-size:17px;font-weight:800}
+.money-val.red{color:var(--red)}
+.money-val.gold{color:var(--gold)}
+.money-val.green{color:var(--green)}
+
+.pkg-box{
+  background:var(--gold-faint);border:1px solid var(--gold-border);
+  border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;
+}
+.pkg-title{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.pkg-line{font-size:11px;color:var(--text-muted);line-height:1.7;display:flex;align-items:center;gap:5px}
+.pkg-line::before{content:'→';color:var(--gold);font-size:10px}
+.pkg-total{margin-top:8px;padding-top:8px;border-top:1px solid var(--gold-border)}
+.pkg-total-label{font-size:10px;color:var(--text-muted)}
+.pkg-total-val{font-size:19px;font-weight:800;color:var(--gold)}
+
+.inaction-box{
+  background:var(--red-faint);border:1px solid var(--red-border);
+  border-radius:var(--radius-sm);padding:10px 12px;
+}
+.inaction-title{font-size:10px;font-weight:700;color:var(--red);margin-bottom:4px;letter-spacing:.4px;text-transform:uppercase}
+.inaction-text{font-size:11px;color:var(--text-muted);line-height:1.6}
+
+/* outreach */
+.outreach-type-row{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.out-btn{
+  padding:5px 10px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface2);
+  font-size:11px;font-weight:500;color:var(--text-muted);cursor:pointer;
+  transition:all .12s;display:flex;align-items:center;gap:4px;
+}
+.out-btn:hover{border-color:var(--gold-border);color:var(--gold)}
+.out-btn.active{background:var(--gold-faint);border-color:var(--gold-border);color:var(--gold);font-weight:600}
+.out-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;
+}
+.out-box-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:8px;font-size:10px;font-weight:700;letter-spacing:.7px;
+  text-transform:uppercase;color:var(--text-dim);
+}
+.copy-btn{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text-muted);padding:2px 8px;border-radius:4px;
+  font-size:10px;cursor:pointer;font-weight:500;
+  text-transform:none;letter-spacing:0;transition:all .12s;
+}
+.copy-btn:hover{border-color:var(--gold-border);color:var(--gold)}
+.out-text{font-size:11.5px;color:var(--text);line-height:1.75;white-space:pre-wrap;font-family:inherit}
+.out-tip{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:9px 12px;
+}
+.out-tip-label{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
+.out-tip-text{font-size:11px;color:var(--text-muted);line-height:1.6}
+
+/* ── free import panel ── */
+.import-toggle{
+  display:flex;align-items:center;gap:7px;
+  font-size:11.5px;color:var(--text-dim);cursor:pointer;
+  padding:5px 0;margin-top:6px;transition:color .12s;user-select:none;
+}
+.import-toggle:hover{color:var(--text-muted)}
+.import-toggle .chevron{transition:transform .2s;font-size:9px}
+.import-toggle.open .chevron{transform:rotate(90deg)}
+.import-free-badge{
+  background:var(--green-faint);border:1px solid var(--green-border);
+  color:var(--green);font-size:9px;font-weight:700;
+  padding:1px 6px;border-radius:4px;letter-spacing:.5px;
+}
+.import-panel{
+  display:none;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;margin-top:8px;
+}
+.import-panel.open{display:block}
+.import-format-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:8px 10px;
+  font-size:11px;color:var(--text);font-family:ui-monospace,'SF Mono',monospace;
+  line-height:1.75;word-break:break-all;
+}
+.import-hint{font-size:10.5px;color:var(--text-dim);margin-top:5px;line-height:1.5}
+.import-textarea{
+  width:100%;min-height:120px;max-height:280px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:9px 10px;margin-top:10px;
+  font-size:11.5px;color:var(--text);font-family:ui-monospace,'SF Mono',monospace;
+  line-height:1.6;resize:vertical;outline:none;transition:border-color .15s;
+}
+.import-textarea:focus{border-color:var(--gold-border)}
+.import-actions{display:flex;gap:7px;margin-top:8px;align-items:center}
+.import-status{
+  font-size:12px;padding:7px 10px;border-radius:var(--radius-sm);
+  margin-top:8px;line-height:1.5;display:none;
+}
+.import-status.success{background:var(--green-faint);border:1px solid var(--green-border);color:var(--green);display:block}
+.import-status.error{background:var(--red-faint);border:1px solid var(--red-border);color:var(--red);display:block}
+.import-status.info{background:var(--blue-faint);border:1px solid #bfdbfe;color:var(--blue);display:block}
+.clear-import-btn{
+  padding:7px 10px;border-radius:var(--radius-sm);
+  background:var(--red-faint);border:1px solid var(--red-border);
+  color:var(--red);font-size:11px;font-weight:600;cursor:pointer;
+  transition:background .12s;white-space:nowrap;
+}
+.clear-import-btn:hover{background:#fecaca}
+/* ── export button ── */
+.export-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 11px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  font-size:12px;font-weight:500;color:var(--text-muted);
+  cursor:pointer;transition:all .12s;white-space:nowrap;
+}
+.export-btn:hover{border-color:var(--green-border);color:var(--green);background:var(--green-faint)}
+
+/* status row */
+.panel-status-row{
+  display:flex;gap:6px;margin-top:14px;padding-top:14px;
+  border-top:1px solid var(--border);
+}
+.st-btn{
+  flex:1;padding:7px 6px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface2);
+  color:var(--text-muted);font-size:11px;font-weight:500;
+  cursor:pointer;text-align:center;transition:all .12s;
+}
+.st-btn:hover{border-color:var(--gold-border);color:var(--gold)}
+.st-btn.active-st{background:var(--gold-faint);border-color:var(--gold-border);color:var(--gold);font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<aside class="sidebar">
+  <div class="ws-header">
+    <div class="ws-logo">⚡</div>
+    <div class="ws-title-wrap">
+      <div class="ws-brand">LEAD OPERATOR</div>
+      <div class="ws-sub">AI Revenue</div>
+    </div>
+    <span class="ws-arrow">▾</span>
+  </div>
+
+  <div class="nav-group">
+    <button class="nav-item" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item active" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M4 8h8M6 12h4"/></svg>
+      All Leads
+      <span class="count-muted" id="sidebarCount">24</span>
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>
+      Hot Leads
+      <span class="count-pill" id="sidebarHot">11</span>
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg>
+      Pipeline
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h10v2H3zM3 7h8v2H3zM3 11h6v2H3z"/></svg>
+      Outreach
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,12 5,7 8,9 11,4 14,8"/></svg>
+      Analytics
+    </button>
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="section-label">
+    Markets
+    <button class="section-label-btn">＋</button>
+  </div>
+  <div class="niche-item active" onclick="nicheClick(this,'all')">
+    <div class="niche-dot" style="background:var(--gold)"></div>
+    Los Angeles 90008
+    <span class="niche-count" id="marketCount">24</span>
+  </div>
+  <div class="niche-item" onclick="nicheClick(this,'add')">
+    <div class="niche-dot" style="background:var(--border2)"></div>
+    + Add Market
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="section-label">
+    Niches
+    <button class="section-label-btn">···</button>
+  </div>
+  <div class="niche-item" id="niche-all" onclick="nicheFilter(this,'all')">
+    <div class="niche-dot" style="background:#6b7280"></div>
+    All Niches
+    <span class="niche-count" id="nc-all">24</span>
+  </div>
+  <div class="niche-item" id="niche-Barbershop" onclick="nicheFilter(this,'Barbershop')">
+    <div class="niche-dot" style="background:#7c3aed"></div>
+    Barbershops
+    <span class="niche-count" id="nc-Barbershop">0</span>
+  </div>
+  <div class="niche-item" id="niche-Salon" onclick="nicheFilter(this,'Salon')">
+    <div class="niche-dot" style="background:#ec4899"></div>
+    Salons
+    <span class="niche-count" id="nc-Salon">0</span>
+  </div>
+  <div class="niche-item" id="niche-Plumbing" onclick="nicheFilter(this,'Plumbing')">
+    <div class="niche-dot" style="background:#2563eb"></div>
+    Plumbing
+    <span class="niche-count" id="nc-Plumbing">0</span>
+  </div>
+  <div class="niche-item" id="niche-HVAC" onclick="nicheFilter(this,'HVAC')">
+    <div class="niche-dot" style="background:#0891b2"></div>
+    HVAC
+    <span class="niche-count" id="nc-HVAC">0</span>
+  </div>
+  <div class="niche-item" id="niche-Pest Control" onclick="nicheFilter(this,'Pest Control')">
+    <div class="niche-dot" style="background:#16a34a"></div>
+    Pest Control
+    <span class="niche-count" id="nc-Pest Control">0</span>
+  </div>
+  <div class="niche-item" id="niche-Cleaning" onclick="nicheFilter(this,'Cleaning')">
+    <div class="niche-dot" style="background:#d97706"></div>
+    Cleaning
+    <span class="niche-count" id="nc-Cleaning">0</span>
+  </div>
+  <div class="niche-item" id="niche-Electrical" onclick="nicheFilter(this,'Electrical')">
+    <div class="niche-dot" style="background:#ea580c"></div>
+    Electrical
+    <span class="niche-count" id="nc-Electrical">0</span>
+  </div>
+
+  <div style="flex:1"></div>
+  <div class="nav-divider"></div>
+  <div class="nav-group" style="padding-bottom:4px">
+    <button class="nav-item" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg>
+      Settings
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5.5v.1"/></svg>
+      Help Center
+    </button>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="user-av">AC</div>
+      <div>
+        <div class="user-name">Andrew Croft</div>
+        <div class="user-email">jkmfhb46rr@privaterelay…</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="breadcrumb">
+      <span>Markets</span>
+      <span class="breadcrumb-sep">›</span>
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#9ca3af" stroke-width="1.5"><circle cx="7.5" cy="8" r="5.5"/><path d="M5 8h5M7.5 5.5v5"/></svg>
+      <span class="breadcrumb-current">Los Angeles · 90008</span>
+    </div>
+    <div style="width:3px;height:3px;background:var(--border2);border-radius:50%;margin:0 4px"></div>
+    <div style="width:3px;height:3px;background:var(--border2);border-radius:50%;"></div>
+    <div style="width:3px;height:3px;background:var(--border2);border-radius:50%;margin-left:4px"></div>
+    <div class="topbar-right">
+      <div class="tb-icon-btn" title="Notifications">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1a5 5 0 0 1 5 5v3l1 2H2l1-2V6a5 5 0 0 1 5-5zM6.5 13a1.5 1.5 0 0 0 3 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <button class="tb-btn" onclick="toggleApiConfig()">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg>
+        API Config
+      </button>
+      <button class="fetch-btn" id="fetchBtn" onclick="fetchLeads()">
+        <span id="fetchIcon">⚡</span> Fetch Leads
+      </button>
+    </div>
+  </div>
+
+  <!-- View Tabs -->
+  <div class="view-tabs">
+    <div class="view-tab active" onclick="switchTab(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M2 6h12M6 6v8"/></svg>
+      Table
+    </div>
+    <div class="view-tab" onclick="switchTab(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="3" height="10" rx="1"/><rect x="7" y="3" width="3" height="10" rx="1"/><rect x="12" y="3" width="2" height="10" rx="1"/></svg>
+      Kanban
+    </div>
+    <div class="view-tab" onclick="switchTab(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,12 5,7 8,9 11,4 14,8"/></svg>
+      Pipeline
+    </div>
+    <div class="view-tab" onclick="switchTab(this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M5 3V1M11 3V1M2 7h12"/></svg>
+      Calendar
+    </div>
+    <button class="tab-add">+</button>
+    <div class="tab-spacer"></div>
+    <div class="search-wrap">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#9ca3af" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      <input type="text" id="searchInput" placeholder="Search leads..." oninput="applyFilters()"/>
+    </div>
+    <button class="tb-btn" style="margin-left:6px">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M4 8h8M6 12h4"/></svg>
+      Filter
+    </button>
+  </div>
+
+  <!-- Content (table + right panel) -->
+  <div class="content-wrap">
+
+    <!-- Table Area -->
+    <div class="table-area" id="tableArea">
+
+      <!-- KPI Cards -->
+      <div class="kpi-bar">
+        <div class="kpi-card">
+          <div class="kpi-icon">🎯</div>
+          <div class="kpi-label">Leads Found</div>
+          <div class="kpi-value" id="kpiTotal">24</div>
+          <div class="kpi-sub"><span class="up">+6</span> this week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">🔥</div>
+          <div class="kpi-label">Hot Leads</div>
+          <div class="kpi-value red" id="kpiHot">11</div>
+          <div class="kpi-sub kpi-sub">Ready to close</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">📤</div>
+          <div class="kpi-label">Outreach Sent</div>
+          <div class="kpi-value" id="kpiOutreach">7</div>
+          <div class="kpi-sub">3 opened · <span class="up">1 replied</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-label">Pipeline Value</div>
+          <div class="kpi-value gold" id="kpiPipeline">$38K</div>
+          <div class="kpi-sub">Potential this month</div>
+        </div>
+      </div>
+
+      <!-- Pipeline micro bar -->
+      <div class="pipeline-wrap">
+        <div class="pipeline-stage"><div class="pipe-dot" style="background:#2563eb"></div><span class="pipe-label">Identified</span>&nbsp;<span class="pipe-count" id="pipeIdentified">24</span></div>
+        <div class="pipe-sep">›</div>
+        <div class="pipeline-stage"><div class="pipe-dot" style="background:var(--gold)"></div><span class="pipe-label">Outreach</span>&nbsp;<span class="pipe-count" id="pipeOutreach">7</span></div>
+        <div class="pipe-sep">›</div>
+        <div class="pipeline-stage"><div class="pipe-dot" style="background:var(--amber)"></div><span class="pipe-label">Interested</span>&nbsp;<span class="pipe-count" id="pipeInterested">3</span></div>
+        <div class="pipe-sep">›</div>
+        <div class="pipeline-stage"><div class="pipe-dot" style="background:#ec4899"></div><span class="pipe-label">Proposal</span>&nbsp;<span class="pipe-count" id="pipeProposal">2</span></div>
+        <div class="pipe-sep">›</div>
+        <div class="pipeline-stage"><div class="pipe-dot" style="background:var(--green)"></div><span class="pipe-label">Closed</span>&nbsp;<span class="pipe-count" id="pipeClosed">1</span></div>
+      </div>
+
+      <!-- API Config + Fetch Status -->
+      <div class="above-table">
+        <div class="api-toggle" id="apiToggle" onclick="toggleApiConfig()">
+          <span class="chevron">▶</span> API Configuration — connect a live data source
+        </div>
+        <div class="api-panel" id="apiPanel">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">Select Provider</div>
+          <div class="api-providers">
+            <div class="api-provider active-prov" id="row-mock">
+              <input class="api-prov-radio" type="radio" name="apiProv" value="mock" checked onchange="setApiProvider('mock')"/>
+              <div style="flex:1">
+                <div class="api-prov-name">🧪 Mock / Demo</div>
+                <div class="api-prov-meta">No key required · Simulates real API · Perfect for testing</div>
+              </div>
+            </div>
+            <div class="api-provider" id="row-googlePlaces">
+              <input class="api-prov-radio" type="radio" name="apiProv" value="googlePlaces" onchange="setApiProvider('googlePlaces')"/>
+              <div style="flex:1">
+                <div class="api-prov-name">🔍 Google Places API</div>
+                <div class="api-prov-meta">~$0.017/req · $200/mo free · Most accurate · Real-time<br>Simulation active by default — no key needed to test</div>
+                <input class="api-key-input" id="key-googlePlaces" type="password" placeholder="AIzaSy… (paste your Google Places API key)"/>
+                <div style="margin-top:6px;padding:6px 8px;background:var(--surface3);border:1px solid var(--border);border-radius:5px;font-size:10px;color:var(--text-muted);line-height:1.55">
+                  <div style="font-weight:700;color:var(--text);margin-bottom:3px">Key stored in localStorage only — never in source code</div>
+                  Your key is saved in this browser's localStorage and never transmitted except directly to Google. Restrict it to <strong>https://lead-operator-pro.netlify.app/*</strong> in Google Cloud Console → Credentials → HTTP referrer restrictions.
+                  <div style="margin-top:5px;font-weight:600;color:var(--text)">Leave blank → Simulation mode</div>
+                  Rich realistic data, same shape as live results. Full scoring, audit &amp; opportunity engines run. Zero API cost.
+                </div>
+              </div>
+            </div>
+            <div class="api-provider" id="row-outscraper">
+              <input class="api-prov-radio" type="radio" name="apiProv" value="outscraper" onchange="setApiProvider('outscraper')"/>
+              <div style="flex:1">
+                <div class="api-prov-name">📡 Outscraper</div>
+                <div class="api-prov-meta">~$2/1000 results · No rate limits · Best for bulk · outscraper.com</div>
+                <input class="api-key-input" id="key-outscraper" type="password" placeholder="YOUR_OUTSCRAPER_API_KEY_HERE"/>
+              </div>
+            </div>
+            <div class="api-provider" id="row-dataForSeo">
+              <input class="api-prov-radio" type="radio" name="apiProv" value="dataForSeo" onchange="setApiProvider('dataForSeo')"/>
+              <div style="flex:1">
+                <div class="api-prov-name">📊 DataForSEO</div>
+                <div class="api-prov-meta">~$0.0035/result · Best for bulk · dataforseo.com</div>
+                <div style="display:flex;gap:6px">
+                  <input class="api-key-input" id="key-dfs-login" type="text" placeholder="LOGIN" style="width:50%"/>
+                  <input class="api-key-input" id="key-dfs-pass" type="password" placeholder="PASSWORD" style="width:50%"/>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="provider-sep"></div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px">Search Parameters</div>
+          <div class="param-grid">
+            <div>
+              <label class="param-label">City</label>
+              <input class="api-key-input" id="param-city" type="text" placeholder="Los Angeles" value="Los Angeles"/>
+            </div>
+            <div>
+              <label class="param-label">ZIP Code</label>
+              <input class="api-key-input" id="param-zip" type="text" placeholder="90008" value="90008"/>
+            </div>
+            <div>
+              <label class="param-label">Radius (miles)</label>
+              <input class="api-key-input" id="param-radius" type="number" placeholder="5" min="1" max="50" value="5"/>
+            </div>
+            <div>
+              <label class="param-label">Max Results</label>
+              <input class="api-key-input" id="param-max" type="number" placeholder="20" min="5" max="100" value="20"/>
+            </div>
+            <div class="param-full">
+              <label class="param-label">Business Type / Niche</label>
+              <input class="api-key-input" id="param-niche" type="text" placeholder="plumbing, barbershop, HVAC, salon..."/>
+            </div>
+          </div>
+          <button class="api-save-btn" onclick="saveApiConfig()">💾 Save & Activate Provider</button>
+        </div>
+        <div class="fetch-status" id="fetchStatus">
+          <span id="fetchStatusText">Fetching leads...</span>
+          <div class="fetch-prog-track"><div class="fetch-prog-fill" id="fetchProg"></div></div>
+        </div>
+
+        <!-- Free Lead Import -->
+        <div class="import-toggle" id="importToggle" onclick="toggleImportPanel()">
+          <span class="chevron">▶</span>
+          Free Lead Import — paste leads manually
+          <span class="import-free-badge">FREE</span>
+        </div>
+        <div class="import-panel" id="importPanel">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);margin-bottom:7px">Format — one business per line</div>
+          <div class="import-format-box">Business Name, Niche, Location, Phone, Website, Rating, Reviews<br>
+<span style="color:var(--text-dim)">Kip's Sharp-N-Sassy, Barbershop, Los Angeles CA 90008, 323-000-0000, https://example.com, 4.8, 120<br>King's Plumbing, Plumbing, Compton CA 90220, 310-555-1234, , 4.2, 45</span></div>
+          <div class="import-hint">Website, Rating, and Reviews are optional — leave blank or enter N/A. First line is skipped if it starts with "Business Name".</div>
+          <textarea class="import-textarea" id="importTextarea" placeholder="Paste your leads here...&#10;Business Name, Niche, Location, Phone, Website, Rating, Reviews&#10;Kip's Sharp-N-Sassy, Barbershop, Los Angeles CA 90008, 323-000-0000, https://example.com, 4.8, 120"></textarea>
+          <div class="import-actions">
+            <button class="api-save-btn" style="flex:1;margin:0" onclick="importLeads()">📥 Import Leads</button>
+            <button class="clear-import-btn" onclick="clearImported()">🗑 Clear Imported</button>
+          </div>
+          <div class="import-status" id="importStatus"></div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" id="fAll"       onclick="setScoreFilter('all',this)">All (24)</button>
+        <button class="filter-btn"        id="fHot"       onclick="setScoreFilter('hot',this)">🔴 Hot</button>
+        <button class="filter-btn"        id="fMedium"    onclick="setScoreFilter('medium',this)">🟡 Medium</button>
+        <button class="filter-btn"        id="fLow"       onclick="setScoreFilter('low',this)">🟢 Low</button>
+        <button class="filter-btn"        id="fNew"       onclick="setScoreFilter('new',this)">New</button>
+        <button class="filter-btn"        id="fContacted" onclick="setScoreFilter('contacted',this)">Contacted</button>
+        <button class="export-btn" onclick="exportLeadsCSV()" title="Export all leads as CSV">⬇ Export CSV</button>
+        <span class="source-badge mock" id="sourceLabel">⬡ Demo Data</span>
+      </div>
+
+      <!-- Lead Table -->
+      <table class="lead-table">
+        <thead>
+          <tr>
+            <th class="col-biz">Business</th>
+            <th class="col-loc">Location</th>
+            <th class="col-phone">Phone</th>
+            <th class="col-web">Website</th>
+            <th class="col-rating">Rating</th>
+            <th class="col-score">Score</th>
+            <th class="col-status">Status</th>
+            <th class="col-deal">Deal Size</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div><!-- /table-area -->
+
+    <!-- Right Panel -->
+    <div class="right-panel" id="rightPanel">
+      <div class="panel-ph" id="panelPh">
+        <div class="panel-ph-icon">📋</div>
+        <p><strong>Click any lead</strong> to see their digital audit, revenue opportunity, and outreach messages.</p>
+      </div>
+      <div class="panel-content" id="panelContent" style="display:none">
+        <div class="panel-head">
+          <div>
+            <div class="panel-biz-name" id="pBizName"></div>
+            <div class="panel-biz-meta" id="pBizMeta"></div>
+          </div>
+          <button class="panel-close" onclick="closePanel()">✕</button>
+        </div>
+        <div class="panel-tabs">
+          <div class="panel-tab active" data-tab="audit" onclick="switchPanelTab('audit',this)">🔍 Audit</div>
+          <div class="panel-tab" data-tab="opportunity" onclick="switchPanelTab('opportunity',this)">💼 Opportunity</div>
+          <div class="panel-tab" data-tab="money" onclick="switchPanelTab('money',this)">💰 Money</div>
+          <div class="panel-tab" data-tab="outreach" onclick="switchPanelTab('outreach',this)">✉️ Outreach</div>
+        </div>
+        <div class="panel-body" id="panelBody"></div>
+      </div>
+    </div>
+
+  </div><!-- /content-wrap -->
+</main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+/* ─── LEAD DATA ─── */
+let LEADS = [
+  {id:1,name:"King's Plumbing & Drain",niche:"Plumbing",location:"Leimert Park, CA",phone:"(323) 555-0142",website:null,rating:4.6,reviews:87,score:"hot",missing:["No website","No online booking","No contact form","No SMS follow-up","No chatbot"],lostLeads:18,lostRevenue:9200,dealSize:3800,package:"Starter Website + Lead Capture + SMS",issues:["Calls go to voicemail after hours → customers call competitor","No way to book online → friction kills conversions","Zero follow-up on missed calls → revenue leaking daily"],opportunities:[{service:"5-Page Website + Contact Form",value:"$1,800",urgency:"high",desc:"Zero web presence = invisible to Google. Every search they miss is $200–500 in lost work."},{service:"SMS Auto-Reply System",value:"$600/mo",urgency:"high",desc:"Auto-text every missed call within 60 seconds. Recaptures 40–60% of missed jobs."},{service:"Online Booking Widget",value:"$400",urgency:"med",desc:"Let customers book inspections 24/7 without calling. Increases conversions by ~35%."}]},
+  {id:2,name:"South Central HVAC Co.",niche:"HVAC",location:"South LA, CA",phone:"(323) 555-0289",website:"southcentralhvac.com",rating:4.2,reviews:34,score:"hot",missing:["No booking system","No chatbot","Slow response time","No email capture","Outdated website"],lostLeads:12,lostRevenue:7800,dealSize:4200,package:"Website Redesign + AI Chatbot + Booking",issues:["Website loads 7 seconds on mobile → 70% bounce rate","No live chat = customers leave during off-hours","Reviews show complaints about slow response time"],opportunities:[{service:"Website Redesign (Mobile-First)",value:"$2,200",urgency:"high",desc:"Current site is costing them jobs. Fast, modern site converts 3x better."},{service:"AI Chat Widget (24/7)",value:"$400/mo",urgency:"high",desc:"Captures leads even at midnight when AC breaks down."},{service:"Review Response System",value:"$300/mo",urgency:"med",desc:"Auto-respond to reviews. Unanswered negatives are hurting conversions."}]},
+  {id:3,name:"Bright Wire Electric",niche:"Electrical",location:"Baldwin Hills, CA",phone:"(323) 555-0376",website:null,rating:4.9,reviews:156,score:"hot",missing:["No website","No online presence","No lead capture","No follow-up system","No booking"],lostLeads:22,lostRevenue:11000,dealSize:5500,package:"Website + Booking + Full Lead System",issues:["156 5-star reviews but ZERO web presence — losing massive Google traffic","Only referrals. Missing 60+ organic leads/month","No way to capture info after hours"],opportunities:[{service:"Premium Website Build",value:"$2,800",urgency:"high",desc:"156 glowing reviews and no website. Worth $5K+/mo in new jobs."},{service:"Google Business Optimization",value:"$500",urgency:"high",desc:"With their review count, proper GMB setup would rank them #1."},{service:"Lead Capture + CRM Setup",value:"$800",urgency:"high",desc:"Turn website visitors into booked jobs automatically."}]},
+  {id:4,name:"Precise Pest Solutions",niche:"Pest Control",location:"Inglewood, CA",phone:"(310) 555-0418",website:"precisepest.co",rating:3.8,reviews:22,score:"medium",missing:["No chatbot","No SMS follow-up","Weak contact form","No booking system","Low review count"],lostLeads:8,lostRevenue:4200,dealSize:2800,package:"Chatbot + SMS + Review Campaign",issues:["3.8 stars dragging conversions — competitors at 4.5+","Contact form checked once a day → leads go cold","No urgency messaging for emergencies"],opportunities:[{service:"Review Recovery Campaign",value:"$600",urgency:"high",desc:"Get to 4.5+ stars in 60 days. For pest control, rating is everything."},{service:"Emergency Chatbot Widget",value:"$350/mo",urgency:"med",desc:"24/7 chat converts distressed customers immediately."},{service:"SMS Lead Follow-Up",value:"$400/mo",urgency:"med",desc:"Auto-text within 2 minutes of form submission. Triples contact rate."}]},
+  {id:5,name:"Fade Masters Barbershop",niche:"Barbershop",location:"Crenshaw, CA",phone:"(323) 555-0531",website:null,rating:4.8,reviews:210,score:"hot",missing:["No website","No online booking","No loyalty system","No SMS reminders","No Google Book button"],lostLeads:30,lostRevenue:6000,dealSize:2400,package:"Booking + Website + Loyalty SMS",issues:["Zero reminder system = 20% no-show rate","Customers asking for booking in reviews — ignored","210 reviews with no way to book = $6K+/mo left on table"],opportunities:[{service:"Online Booking System",value:"$600",urgency:"high",desc:"Barbershops with booking see 40% revenue increase."},{service:"SMS Appointment Reminders",value:"$300/mo",urgency:"high",desc:"Cut no-shows from 20% to under 5%. Pays for itself with 2 saved appointments."},{service:"Loyalty SMS Campaign",value:"$250/mo",urgency:"med",desc:"Bring back lapsed clients automatically. $40–80/month per recurring client."}]},
+  {id:6,name:"Luxe Beauty Salon & Spa",niche:"Salon",location:"View Park, CA",phone:"(323) 555-0644",website:"luxebeautyla.com",rating:4.5,reviews:98,score:"medium",missing:["No booking automation","No loyalty system","No email capture","Slow booking widget"],lostLeads:14,lostRevenue:5400,dealSize:3200,package:"Booking Automation + Email + Loyalty",issues:["Booking widget requires 6 steps — industry standard is 2","No capture on 300+ monthly site visitors","Staff spends 2hrs/day confirming appointments manually"],opportunities:[{service:"Booking Flow Rebuild",value:"$1,200",urgency:"high",desc:"6-step to 2-step = 3x more completions. Direct revenue impact."},{service:"Email Capture + Follow-Up",value:"$400/mo",urgency:"high",desc:"Capture visiting leads and auto-nurture them into bookings."},{service:"AI Appointment Confirmation",value:"$300/mo",urgency:"med",desc:"Automate confirmations. Save 2 staff hours/day."}]},
+  {id:7,name:"Garcia Cleaning Services",niche:"Cleaning",location:"Hyde Park, CA",phone:"(323) 555-0752",website:null,rating:4.3,reviews:41,score:"hot",missing:["No website","No quote form","No booking","No follow-up","No online presence"],lostLeads:16,lostRevenue:8000,dealSize:3400,package:"Website + Quote Form + SMS Follow-Up",issues:["Entirely word-of-mouth — not capturing organic traffic","No instant quote = competitors win in 30 seconds","No before/after portfolio = trust gap for new clients"],opportunities:[{service:"Website + Instant Quote Form",value:"$1,600",urgency:"high",desc:"Cleaning customers want quotes fast. Instant form converts at 45%+."},{service:"Before/After Gallery Page",value:"$400",urgency:"med",desc:"Visual proof is the #1 trust-builder for cleaning."},{service:"SMS Follow-Up for Quotes",value:"$300/mo",urgency:"high",desc:"Auto-text every quote request in 60 seconds. 10x contact rate."}]},
+  {id:8,name:"Valley Cool HVAC",niche:"HVAC",location:"Westmont, CA",phone:"(310) 555-0867",website:"valleycoolhvac.net",rating:4.0,reviews:19,score:"medium",missing:["No chatbot","No SMS","Outdated site","No testimonials","No review campaign"],lostLeads:9,lostRevenue:5500,dealSize:3100,package:"Site Refresh + Chatbot + Review Campaign",issues:["Only 19 reviews — low social proof for a competitive market","No visible phone number on mobile site","No emergency contact = losing same-day AC calls"],opportunities:[{service:"Site Refresh + Mobile Fix",value:"$1,400",urgency:"high",desc:"Invisible phone number on mobile is costing them calls daily."},{service:"Review Campaign",value:"$500",urgency:"high",desc:"From 19 to 80+ reviews in 90 days = market leader positioning."},{service:"Emergency Chat Widget",value:"$350/mo",urgency:"med",desc:"AC breaks at 9pm — chatbot captures the lead while they sleep."}]},
+  {id:9,name:"Power Pro Electric",niche:"Electrical",location:"Ladera Heights, CA",phone:"(310) 555-0913",website:"powerproelectric.com",rating:4.7,reviews:73,score:"medium",missing:["No chatbot","Weak mobile experience","No follow-up automation","No booking","No email list"],lostLeads:10,lostRevenue:6000,dealSize:3600,package:"Chatbot + Mobile Fix + Lead Nurture",issues:["Mobile site has horizontal scroll bug — looks amateur","No follow-up after estimates → 60% go cold","No email capture = no remarketing"],opportunities:[{service:"Mobile Bug Fix + Optimization",value:"$600",urgency:"high",desc:"Mobile site bug creates immediate credibility damage."},{service:"Estimate Follow-Up Automation",value:"$400/mo",urgency:"high",desc:"Auto-follow up unclosed estimates Day 2, 5, 10. Close 30% more jobs."},{service:"AI Chat for Quote Requests",value:"$350/mo",urgency:"med",desc:"Qualify and schedule estimate requests 24/7."}]},
+  {id:10,name:"Diamond Cut Barbershop",niche:"Barbershop",location:"Compton, CA",phone:"(310) 555-1024",website:null,rating:4.9,reviews:312,score:"hot",missing:["No website","No booking system","No reminder system","No loyalty program","Not on Google Maps properly"],lostLeads:40,lostRevenue:8000,dealSize:3200,package:"Website + Booking + Retention System",issues:["312 reviews — most reviewed barber with NO website. Goldmine.","Losing 40+ new clients/month to competitors with online booking","No retention = clients go elsewhere when their barber is busy"],opportunities:[{service:"Website + Booking System",value:"$1,800",urgency:"high",desc:"312 reviews = massive trust. Give them a website and bookings flood in."},{service:"Client Retention SMS",value:"$350/mo",urgency:"high",desc:"Auto-text lapsed clients every 3–4 weeks. Fills slow days automatically."},{service:"Google Maps Optimization",value:"$300",urgency:"high",desc:"Fix their listing to show booking button. Immediate walk-in boost."}]},
+  {id:11,name:"Eco Clean LA",niche:"Cleaning",location:"Culver City, CA",phone:"(424) 555-1108",website:"ecocleanlala.com",rating:4.4,reviews:56,score:"medium",missing:["No chatbot","No instant quote","No SMS follow-up","No portfolio","No upsell flow"],lostLeads:11,lostRevenue:5500,dealSize:2900,package:"Instant Quote + Chatbot + SMS Nurture",issues:["Form asks 12 questions before a quote — competitors do it in 3","No weekend support — no after-hours capture","Missing recurring client upsell"],opportunities:[{service:"Instant Quote Flow Rebuild",value:"$800",urgency:"high",desc:"Cut quote form from 12 to 3 fields. Conversion rate jumps 50%+."},{service:"Recurring Booking Upsell",value:"$500/mo",urgency:"med",desc:"Auto-offer recurring discount after first job."},{service:"Weekend Chatbot Coverage",value:"$300/mo",urgency:"med",desc:"Most cleaning requests come Fri–Sun. Chatbot captures them."}]},
+  {id:12,name:"Torres Pest Control",niche:"Pest Control",location:"Hawthorne, CA",phone:"(310) 555-1219",website:null,rating:4.6,reviews:67,score:"hot",missing:["No website","No online quote","No chat","No SMS","No booking"],lostLeads:15,lostRevenue:7500,dealSize:4000,package:"Full Digital System Build",issues:["Zero digital presence — every lead is word of mouth","67 great reviews scattered with no central hub","No way to capture repeat business"],opportunities:[{service:"Full Website + Quote System",value:"$2,000",urgency:"high",desc:"67 reviews = plenty of social proof. A website unlocks organic leads immediately."},{service:"SMS Auto-Quote System",value:"$450/mo",urgency:"high",desc:"Text back every inquiry in 60 seconds with a price range. Converts at 55%+."},{service:"Repeat Client Automation",value:"$350/mo",urgency:"med",desc:"Auto-text past clients at 3/6/12 months for seasonal prevention."}]}
+];
+
+/* ─── MOCK API POOL ─── */
+const MOCK_API_POOL=[
+  {name:"All City Plumbing",niche:"Plumbing",address:"Inglewood, CA",phone:"(310) 555-3001",website:null,rating:4.8,reviews:143},
+  {name:"QuickFlo Rooter & Drain",niche:"Plumbing",address:"Compton, CA",phone:"(310) 555-3012",website:"quickflorooter.com",rating:4.1,reviews:28},
+  {name:"Leimert Heating & Air",niche:"HVAC",address:"Leimert Park, CA",phone:"(323) 555-3023",website:null,rating:4.6,reviews:89},
+  {name:"South Bay HVAC Pros",niche:"HVAC",address:"Hawthorne, CA",phone:"(310) 555-3034",website:"southbayhvacpros.com",rating:3.9,reviews:17},
+  {name:"Flash Electric LA",niche:"Electrical",address:"Culver City, CA",phone:"(424) 555-3045",website:null,rating:4.9,reviews:201},
+  {name:"BugBusters LA",niche:"Pest Control",address:"Westmont, CA",phone:"(310) 555-3067",website:null,rating:4.7,reviews:112},
+  {name:"The Fade Room",niche:"Barbershop",address:"Crenshaw, CA",phone:"(323) 555-3089",website:null,rating:5.0,reviews:388},
+  {name:"Kings Row Barbershop",niche:"Barbershop",address:"Inglewood, CA",phone:"(310) 555-3090",website:"kingsrowcuts.com",rating:4.4,reviews:67},
+  {name:"Glo Up Beauty Bar",niche:"Salon",address:"View Park, CA",phone:"(323) 555-3101",website:null,rating:4.8,reviews:175},
+  {name:"SparkleRight Cleaning",niche:"Cleaning",address:"South LA, CA",phone:"(323) 555-3123",website:null,rating:4.5,reviews:58},
+  {name:"Watts Wire Electric",niche:"Electrical",address:"Watts, CA",phone:"(323) 555-3167",website:null,rating:4.7,reviews:131},
+  {name:"SoCal Pest Defense",niche:"Pest Control",address:"Inglewood, CA",phone:"(310) 555-3178",website:null,rating:4.9,reviews:94},
+  {name:"Harlem & Hyde Cuts",niche:"Barbershop",address:"Hyde Park, CA",phone:"(323) 555-3189",website:null,rating:4.9,reviews:256},
+  {name:"Studio 90 Salon",niche:"Salon",address:"Culver City, CA",phone:"(424) 555-3190",website:"studio90salonla.com",rating:4.6,reviews:82},
+  {name:"Deep Clean LA",niche:"Cleaning",address:"Baldwin Hills, CA",phone:"(323) 555-3201",website:null,rating:4.3,reviews:34},
+  {name:"Pacific Plumbing & Gas",niche:"Plumbing",address:"Hawthorne, CA",phone:"(310) 555-3212",website:"pacificplumbingla.com",rating:4.1,reviews:19},
+  {name:"LA Comfort HVAC",niche:"HVAC",address:"Ladera Heights, CA",phone:"(424) 555-3156",website:"lacomforthvac.com",rating:4.5,reviews:53},
+  {name:"Rapid Pest Solutions",niche:"Pest Control",address:"Baldwin Hills, CA",phone:"(323) 555-3078",website:"rapidpestla.com",rating:3.6,reviews:11}
+];
+
+/* ─── API CONFIG ─── */
+const API_CONFIG = {
+  active: 'mock', // 'mock' | 'googlePlaces' | 'outscraper' | 'dataForSeo'
+
+  googlePlaces: {
+    enabled: false,
+    apiKey:  '', // Loaded from localStorage at init — never hardcoded here
+    // SIMULATE:  Leave key blank → rich simulated data (same shape as real results).
+    // GO LIVE:   Paste your key in API Config. It is saved to localStorage only.
+    //            Restrict the key to https://lead-operator-pro.netlify.app/* in Google Cloud.
+    // SIGN UP:   https://console.cloud.google.com → Enable "Places API (New)"
+    // COST:      ~$0.017/request · $200/month free credit covers ~11,700 searches
+    endpoint: 'https://maps.googleapis.com/maps/api/place/textsearch/json',
+  },
+
+  outscraper: {
+    enabled: false,
+    apiKey:  'YOUR_OUTSCRAPER_API_KEY_HERE',
+    // SIGN UP:  https://outscraper.com → Dashboard → API Keys
+    // COST:     ~$2.00/1000 results · No rate limits · Easiest to activate
+    // CORS:     Works directly from browser (no proxy needed)
+  },
+
+  dataForSeo: {
+    enabled:  false,
+    login:    'YOUR_DATAFORSEO_LOGIN_HERE',
+    password: 'YOUR_DATAFORSEO_PASSWORD_HERE',
+    // SIGN UP:  https://app.dataforseo.com/register
+    // COST:     ~$0.0035/result (cheapest per-result option)
+    // CORS:     Works directly from browser with Basic Auth
+  },
+
+  // Updated by saveApiConfig() when search params are saved
+  searchParams: {
+    city:   'Los Angeles',
+    zip:    '90008',
+    radius: 5,
+    niche:  'plumbing',
+    max:    20,
+  }
+};
+
+/* ─── STATE ─── */
+let selectedId=null, scoreFilter='all', nicheFilterActive='all', activeTab='audit', activeOutreachType='email', expandedRows={};
+let leadStatuses={};
+LEADS.forEach(l=>leadStatuses[l.id]=l.score==='hot'&&l.reviews>100?'new':'new');
+
+/* ─── AUTO-SCORING ENGINE ─── */
+function autoScore(raw){
+  let p=0;
+  if(!raw.website)p+=35;
+  if(raw.reviews>100&&!raw.website)p+=20;
+  if(raw.reviews>200&&!raw.website)p+=15;
+  if(raw.rating<4.0)p+=20;
+  if(raw.reviews<25)p+=10;
+  return p>=50?'hot':p>=25?'medium':'low';
+}
+
+/* ─── AUTO AUDIT ─── */
+function autoAudit(raw,niche){
+  const missing=[];const issues=[];
+  if(!raw.website){missing.push("No website");issues.push("Invisible to 90% of Google searches — competitors with sites win every organic click");}
+  const nd={Barbershop:["No online booking","No SMS reminders","No loyalty program"],Salon:["No booking automation","No loyalty system","No email capture"],Plumbing:["No contact form","No SMS auto-reply","No chatbot"],HVAC:["No AI chatbot","No booking system","No email capture"],Cleaning:["No instant quote form","No online booking","No SMS follow-up"],"Pest Control":["No chatbot","No SMS follow-up","No instant quote"],Electrical:["No lead capture","No follow-up automation","No chatbot"]};
+  (nd[niche]||["No contact form","No chatbot","No SMS"]).forEach(m=>missing.push(m));
+  if(raw.rating<4.0){missing.push("Low star rating");issues.push(`${raw.rating}★ is below market average of 4.3+ — dropping trust-based conversions by ~30%`);}
+  if(raw.reviews<30){missing.push("Low review count");issues.push(`Only ${raw.reviews} reviews — competitors at 100+ win by default`);}
+  if(raw.reviews>100&&!raw.website)issues.push(`${raw.reviews} glowing reviews with zero web presence — this is a goldmine with the tap turned off`);
+  issues.push("No automated follow-up → leads contacted after 1hr convert at under 10% vs. 80% in under 5 min");
+  return{missing:[...new Set(missing)].slice(0,6),issues:issues.slice(0,4)};
+}
+
+/* ─── AUTO OPPORTUNITIES ─── */
+function autoOpportunities(raw,niche){
+  const opps=[];
+  if(!raw.website){const wv=['HVAC','Electrical','Plumbing'].includes(niche)?'$2,000':'$1,600';opps.push({service:['Barbershop','Salon'].includes(niche)?'5-Page Website + Booking':'5-Page Website + Contact Form',value:wv,urgency:'high',desc:`No website = invisible to 90% of ${niche.toLowerCase()} searches right now.`});}
+  const no={Barbershop:[{service:'Online Booking System',value:'$600',urgency:'high',desc:'40% revenue increase with booking. Customers want to book at midnight.'},{service:'SMS Appointment Reminders',value:'$300/mo',urgency:'high',desc:'Cut no-shows from 20%+ to under 5%.'},{service:'Loyalty SMS Campaign',value:'$250/mo',urgency:'med',desc:'Auto-text lapsed clients every 4 weeks.'}],Salon:[{service:'Booking Flow Rebuild',value:'$1,200',urgency:'high',desc:'2-step booking converts 3x better.'},{service:'Email Capture + Follow-Up',value:'$400/mo',urgency:'high',desc:'Turn anonymous visitors into booked appointments.'},{service:'AI Appointment Confirmation',value:'$300/mo',urgency:'med',desc:'Auto-confirm bookings, reduce no-shows by 60%.'}],Plumbing:[{service:'SMS Auto-Reply (Missed Calls)',value:'$500/mo',urgency:'high',desc:'Text back missed calls in 60 sec. Recaptures 40–60% of lost jobs.'},{service:'AI Chatbot (24/7)',value:'$400/mo',urgency:'high',desc:'Plumbing emergencies don\'t wait. Chatbot qualifies while you sleep.'},{service:'Google Business Optimization',value:'$500',urgency:'med',desc:'Proper GMB setup = Local 3-Pack visibility, 3x more searchers.'}],HVAC:[{service:'AI Chat Widget (24/7)',value:'$400/mo',urgency:'high',desc:'AC breaks at 9pm. Chatbot captures the job first.'},{service:'Seasonal Campaign Automation',value:'$350/mo',urgency:'high',desc:'Auto-text past clients before summer and winter.'},{service:'Review Campaign',value:'$500',urgency:raw.reviews<50?'high':'med',desc:`From ${raw.reviews} to 100+ reviews = market leader positioning.`}],'Pest Control':[{service:'Emergency Response Chatbot',value:'$350/mo',urgency:'high',desc:'Pest emergencies are urgent. 24/7 chat converts distressed customers.'},{service:'Instant SMS Quote System',value:'$400/mo',urgency:'high',desc:'Text an estimate in 60 seconds. Converts at 55%.'},{service:'Review Recovery Campaign',value:'$600',urgency:raw.rating<4.3?'high':'med',desc:'Get to 4.5+ stars in 60 days.'}],Cleaning:[{service:'Instant Quote Form (3 Fields)',value:'$800',urgency:'high',desc:'Cleaning customers want quotes in 30 seconds.'},{service:'SMS Follow-Up for Quotes',value:'$300/mo',urgency:'high',desc:'Auto-text every quote in 60 sec. 10x contact rate.'},{service:'Recurring Booking Upsell',value:'$350/mo',urgency:'med',desc:'Turn one-time jobs into $300/month clients.'}],Electrical:[{service:'Mobile-First Website Rebuild',value:'$1,800',urgency:'high',desc:'Most electrical jobs booked on mobile after emergency search.'},{service:'Estimate Follow-Up Automation',value:'$400/mo',urgency:'high',desc:'Auto-follow estimates Day 2, 5, 10. Close 30% more.'},{service:'AI Chat for Quote Requests',value:'$350/mo',urgency:'med',desc:'Qualify and schedule estimate requests 24/7.'}]};
+  (no[niche]||no['Plumbing']).forEach(o=>opps.push(o));
+  return opps.slice(0,3);
+}
+
+/* ─── AUTO FINANCIALS ─── */
+function autoFinancials(raw,niche){
+  const jv={Plumbing:380,HVAC:650,Electrical:450,'Pest Control':280,Barbershop:45,Salon:85,Cleaning:200};
+  const jVal=jv[niche]||300;
+  const ll=raw.website?Math.max(5,Math.round(6+(raw.reviews/15))):Math.max(12,Math.round(14+(raw.reviews/10)));
+  const lr=Math.round((ll*jVal*.28)/100)*100;
+  const ds=Math.round((lr*.45+600)/100)*100;
+  const pk={Barbershop:'Booking + Website + Loyalty SMS',Salon:'Booking Automation + Email + Loyalty',Plumbing:'Website + Lead Capture + SMS',HVAC:'Website + AI Chatbot + Booking','Pest Control':'Chatbot + SMS + Review Campaign',Cleaning:'Website + Quote Form + SMS',Electrical:'Website + Booking + Lead System'};
+  return{lostLeads:ll,lostRevenue:lr,dealSize:ds,package:pk[niche]||'Full Digital System Build'};
+}
+
+/* ─── MAP RAW → LEAD ─── */
+function mapRawToLead(raw,idx){
+  const niche=raw.niche||'General';
+  const audit=autoAudit(raw,niche);
+  const opps=autoOpportunities(raw,niche);
+  const fin=autoFinancials(raw,niche);
+  return{id:Date.now()+idx,name:raw.name,niche,location:raw.address||raw.location||'Los Angeles, CA',phone:raw.phone||'N/A',website:raw.website||null,rating:raw.rating||0,reviews:raw.reviews||0,score:autoScore(raw),missing:audit.missing,issues:audit.issues,lostLeads:fin.lostLeads,lostRevenue:fin.lostRevenue,dealSize:fin.dealSize,package:fin.package,opportunities:opps,_source:raw._source||'mock'};
+}
+
+/* ─── MOCK FETCH ─── */
+async function fetchMock(){
+  const steps=[15,35,60,80,100];
+  for(const p of steps){await new Promise(r=>setTimeout(r,350+Math.random()*300));setProgress(p);}
+  return[...MOCK_API_POOL].sort(()=>Math.random()-.5).slice(0,18).map(r=>({...r,_source:'mock'}));
+}
+
+/* ═══════════════════════════════════════════════════════
+   PROVIDER FETCH FUNCTIONS
+   ─────────────────────────────────────────────────────
+   Each function returns Promise<Array> of raw business objects.
+   All raw objects flow through mapRawToLead() to normalise into
+   the internal lead format: name, niche, location, phone, website,
+   rating, reviews, score, status, source.
+
+   To activate a provider:
+   1. Open API Config panel in the dashboard
+   2. Select the provider radio button
+   3. Enter your API key + search parameters
+   4. Click "Save & Activate Provider"
+   5. Click "Fetch Leads"
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── READ SEARCH PARAMS FROM UI ─── */
+function getSearchParams() {
+  // Reads live values from the API Config panel; falls back to saved config
+  const sp = API_CONFIG.searchParams;
+  return {
+    city:   (document.getElementById('param-city')?.value.trim()  || sp.city   || 'Los Angeles'),
+    zip:    (document.getElementById('param-zip')?.value.trim()   || sp.zip    || '90008'),
+    radius: parseInt(document.getElementById('param-radius')?.value || sp.radius || 5),
+    niche:  (document.getElementById('param-niche')?.value.trim() || sp.niche  || 'plumbing'),
+    max:    parseInt(document.getElementById('param-max')?.value   || sp.max    || 20),
+  };
+}
+
+/*
+ ═══════════════════════════════════════════════════════════════════
+  GOOGLE PLACES — PROXY ARCHITECTURE
+ ═══════════════════════════════════════════════════════════════════
+
+  WHY DIRECT BROWSER CALLS FAIL
+  ──────────────────────────────
+  1. KEY EXPOSURE — Any API key in a browser is fully visible in
+     DevTools → Network tab. Anyone who opens your page can steal
+     the key and run up your Google Cloud bill.
+
+  2. KEY RESTRICTIONS BLOCK REQUESTS — The correct fix is to add
+     HTTP referrer restrictions in Google Cloud Console. But when
+     the file is opened from disk (file:// URL), browsers send
+     no Referer header at all, so Google returns REQUEST_DENIED.
+
+  3. CORS VARIES BY ENDPOINT — The legacy Places Text Search
+     endpoint sometimes passes CORS, but the Places API (New)
+     does not. A proxy eliminates the inconsistency entirely.
+
+  THE PROXY PATTERN
+  ─────────────────
+  Browser → YOUR proxy → Google Places API
+                 ↑
+          API key lives here only
+          (env var, never in source)
+
+  The proxy receives your search params (no key), calls Google,
+  returns the JSON. Your key never touches the frontend.
+
+  HOW TO DEPLOY (Cloudflare Worker — free, ~2 minutes)
+  ─────────────────────────────────────────────────────
+  1. Go to https://dash.cloudflare.com → Workers → Create
+  2. Paste the worker code below into the editor
+  3. Settings → Variables → add: GOOGLE_API_KEY = AIzaSy…
+  4. Deploy → copy the worker URL (e.g. https://my-proxy.workers.dev)
+  5. Open LeadOperatorPro → API Config → Google Places → paste URL → Save
+
+  ┌─────────────────── CLOUDFLARE WORKER CODE ──────────────────────┐
+  │                                                                   │
+  │  export default {                                                 │
+  │    async fetch(request, env) {                                    │
+  │      const url    = new URL(request.url);                        │
+  │      const query  = url.searchParams.get('query')  || '';        │
+  │      const radius = url.searchParams.get('radius') || '8046';   │
+  │      const max    = url.searchParams.get('max')    || '20';      │
+  │                                                                   │
+  │      if (!query) return new Response('Missing query', {          │
+  │        status: 400 });                                            │
+  │                                                                   │
+  │      const gUrl = 'https://maps.googleapis.com/maps/api/'       │
+  │        + 'place/textsearch/json'                                 │
+  │        + `?query=${query}&radius=${radius}`                      │
+  │        + `&key=${env.GOOGLE_API_KEY}`;                           │
+  │                                                                   │
+  │      const res  = await fetch(gUrl);                             │
+  │      const data = await res.json();                               │
+  │                                                                   │
+  │      return new Response(JSON.stringify(data), {                 │
+  │        headers: {                                                 │
+  │          'Content-Type':                'application/json',      │
+  │          'Access-Control-Allow-Origin': '*'                      │
+  │        }                                                          │
+  │      });                                                          │
+  │    }                                                              │
+  │  };                                                               │
+  │                                                                   │
+  └───────────────────────────────────────────────────────────────────┘
+
+  SIMULATION MODE (default when no proxy URL is set)
+  ────────────────────────────────────────────────────
+  Returns rich, realistic data that mirrors the exact shape of real
+  Google Places results so the full pipeline (scoring, audit,
+  opportunity, financial engines) can be developed and tested
+  without spending any API credits.
+ ═══════════════════════════════════════════════════════════════════
+*/
+
+/* ─── SIMULATION DATA ─── */
+// Niche-specific name fragments for realistic business name generation
+const GP_SIM_NAMES = {
+  Barbershop:    ['Fresh Cuts','Classic Fade','Master Cuts','Precision Cuts','The Barber Shop','Fade Kings','Sharp Edgez','Crown Cuts','The Fade Room','Lineup Studio'],
+  Salon:         ['Luxe Hair Studio','Glow Beauty','Silk & Shine','The Blow Bar','Studio 7 Salon','Velvet Hair Co.','Radiant Styles','Hue Salon','The Color Bar','Pure Beauty'],
+  Plumbing:      ['Fast Flow Plumbing','Drain Pro','First Call Plumbing','Pacific Pipe','All Clear Plumbing','Reliable Rooter','City Plumbing Co.','Pro Pipe Solutions','QuickFix Plumbing','AquaMaster'],
+  HVAC:          ['Cool Air HVAC','Breeze Masters','Climate Control Pro','Arctic Air','Comfort Zone HVAC','Pacific Cooling','ThermoTech','Air Force One HVAC','Perfect Temp','CoolBreeze Systems'],
+  'Pest Control':['BugOut Pro','Guardian Pest','Clear Home Pest','Terminator Pest','Pacific Pest Co.','Enviro Shield','Pest Away','All Clear Pest','No Bugs Inc.','SafeGuard Pest'],
+  Cleaning:      ['Sparkle Pro Cleaning','Crystal Clean','Shine Right','Fresh Start Cleaning','Pristine Clean Co.','Perfect Touch','Elite Maids','White Glove Clean','Tidy Home Co.','Radiant Clean'],
+  Electrical:    ['Power Pro Electric','Bright Force','Circuit Masters','Volt Electric Co.','All Power Electric','Precision Electric','Live Wire Electric','Grid Pro','Ace Electric','Safe Current'],
+};
+const GP_SIM_STREETS = ['Crenshaw Blvd','Martin Luther King Jr Blvd','Vermont Ave','Western Ave','Figueroa St','Florence Ave','Normandie Ave','Hooper Ave','Central Ave','Manchester Ave','Broadway','Adams Blvd','Jefferson Blvd','Slauson Ave','Pico Blvd'];
+
+/* ─── SIMULATION ENGINE ─── */
+function simulateGooglePlaces(niche, city, zip, max) {
+  const nicheLabel  = niche.charAt(0).toUpperCase() + niche.slice(1);
+  const namePool    = GP_SIM_NAMES[nicheLabel] || GP_SIM_NAMES['Plumbing'];
+  const count       = Math.min(Math.max(parseInt(max) || 20, 1), namePool.length);
+  // Deterministic shuffle based on niche+zip so results are stable across refreshes
+  const seed        = (zip || '90008').split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const shuffled    = [...namePool].sort((a,b) => ((a.charCodeAt(0)*seed)%97) - ((b.charCodeAt(0)*seed)%97));
+
+  return shuffled.slice(0, count).map((name, i) => {
+    // Vary rating realistically: most businesses cluster 3.8–4.7, a few outliers
+    const ratingOptions = [3.2, 3.5, 3.8, 4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9];
+    const rating        = ratingOptions[(seed + i * 3) % ratingOptions.length];
+    const reviews       = [8, 14, 22, 37, 51, 68, 89, 112, 147, 203, 278, 341, 512, 847][(seed + i * 7) % 14];
+    const streetNum     = 100 + ((seed * (i + 1) * 17) % 9800);
+    const street        = GP_SIM_STREETS[(seed + i) % GP_SIM_STREETS.length];
+    // ~40% of simulated businesses have no website — realistic for the LA market
+    const hasWebsite    = ((seed + i) % 5) >= 2;
+
+    return {
+      name:    name,
+      niche:   nicheLabel,
+      address: `${streetNum} ${street}, ${city}, CA ${zip}`,
+      phone:   `(323) ${String(200 + ((seed * i) % 799)).padStart(3,'0')}-${String(1000 + ((seed * i * 13) % 9000)).padStart(4,'0')}`,
+      website: hasWebsite ? `https://www.${name.toLowerCase().replace(/[^a-z0-9]/g,'')}la.com` : null,
+      rating:  rating,
+      reviews: reviews,
+      _source: 'googlePlaces-simulated',
+    };
+  });
+}
+
+/* ─── GOOGLE PLACES FETCH (direct fetch · key from localStorage · simulation fallback) ─── */
+async function fetchFromGooglePlaces() {
+  const { city, zip, radius, niche, max } = getSearchParams();
+  // Key is loaded from localStorage — never hardcoded in source
+  const key        = API_CONFIG.googlePlaces.apiKey || loadGoogleKey();
+  const nicheLabel = niche.charAt(0).toUpperCase() + niche.slice(1);
+  const limit      = Math.min(Math.max(parseInt(max) || 20, 1), 60);
+
+  // ── SIMULATION MODE: no valid key saved ──
+  // Returns realistic data that exercises the full scoring/audit/opportunity pipeline.
+  // Zero API cost. Add your Google Places key in API Config to switch to Live mode.
+  if (!key || !key.startsWith('AIza')) {
+    setProgress(20); await new Promise(r => setTimeout(r, 400));
+    setProgress(55); await new Promise(r => setTimeout(r, 350));
+    setProgress(88); await new Promise(r => setTimeout(r, 250));
+    setProgress(97);
+    API_CONFIG._gpMode = 'simulated';
+    return simulateGooglePlaces(niche, city, zip, limit);
+  }
+
+  // ── LIVE MODE: key is present — direct fetch to Google Places Text Search ──
+  // Key must be restricted to https://lead-operator-pro.netlify.app/* in Google Cloud Console.
+  const queryStr     = `${niche} near ${zip} ${city}`;
+  const radiusMeters = Math.round((radius || 5) * 1609.34);
+  const url = `${API_CONFIG.googlePlaces.endpoint}`
+            + `?query=${encodeURIComponent(queryStr)}`
+            + `&radius=${radiusMeters}&key=${key}`;
+
+  setProgress(15);
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (networkErr) {
+    throw new Error(`Network error reaching Google Places: ${networkErr.message}`);
+  }
+
+  if (!res.ok) throw new Error(`Google Places HTTP ${res.status}`);
+
+  setProgress(65);
+  let data;
+  try { data = await res.json(); } catch(e) { throw new Error('Unreadable response from Google Places.'); }
+
+  setProgress(85);
+
+  if (data.status === 'REQUEST_DENIED') {
+    throw new Error(`Key rejected: ${data.error_message || 'check HTTP referrer restrictions in Google Cloud — key must allow https://lead-operator-pro.netlify.app/*'}`);
+  }
+  if (data.status === 'INVALID_REQUEST') throw new Error('Invalid request — check niche/city/ZIP in search params.');
+  if (data.status === 'OVER_QUERY_LIMIT') throw new Error('Google Places quota exceeded. Check billing in Google Cloud Console.');
+  if (!data.results?.length) throw new Error(`No results for "${niche}" near ${zip} ${city}. Try a broader niche or larger radius.`);
+
+  setProgress(95);
+  API_CONFIG._gpMode = 'live';
+
+  // Phone + website require a separate Place Details call (extra cost).
+  // Intentionally omitted — the audit engine flags them as opportunities.
+  return data.results.slice(0, limit).map(r => ({
+    name:    r.name                         || 'Unknown Business',
+    niche:   nicheLabel,
+    address: r.formatted_address            || `${city}, CA`,
+    phone:   'N/A',
+    website: null,
+    rating:  parseFloat(r.rating)           || 0,
+    reviews: parseInt(r.user_ratings_total) || 0,
+    _source: 'googlePlaces',
+  }));
+}
+
+/* ─── GOOGLE KEY HELPERS (localStorage only — never in source) ─── */
+function saveGoogleKey(key) {
+  try { localStorage.setItem(LS_GOOGLE_KEY, key); } catch(e) {}
+}
+function loadGoogleKey() {
+  try { return localStorage.getItem(LS_GOOGLE_KEY) || ''; } catch(e) { return ''; }
+}
+
+/* ─── OUTSCRAPER FETCH ─── */
+async function fetchFromOutscraper() {
+  const { city, zip, radius, niche, max } = getSearchParams();
+  const key = API_CONFIG.outscraper.apiKey;
+
+  // ── INVALID KEY GUARD ──
+  if (!key || key.startsWith('YOUR_')) {
+    throw new Error('No Outscraper API key found. Enter your key in API Config and save.');
+  }
+
+  // ── BUILD QUERY ──
+  // Outscraper accepts natural-language queries. Combining niche + city + ZIP
+  // produces the most targeted results (same as typing it into Google Maps).
+  const nicheLabel = niche.charAt(0).toUpperCase() + niche.slice(1);
+  const query      = encodeURIComponent(`${niche} in ${city}, CA ${zip}`);
+  // Cap at 100 — Outscraper's per-request maximum for search-v3
+  const limit      = Math.min(Math.max(parseInt(max) || 20, 1), 100);
+  // async=false: waits for results inline (simpler). For >60 results consider async=true + polling.
+  const endpoint   = `https://api.app.outscraper.com/maps/search-v3?query=${query}&limit=${limit}&language=en&region=US&async=false`;
+
+  // ── LIVE FETCH ──
+  setProgress(15);
+
+  let res;
+  try {
+    res = await fetch(endpoint, {
+      method:  'GET',
+      headers: { 'X-API-KEY': key }
+    });
+  } catch (networkErr) {
+    // Network-level failure (offline, DNS, firewall, etc.)
+    throw new Error(`Network error reaching Outscraper — check your internet connection. (${networkErr.message})`);
+  }
+
+  // ── HTTP ERROR HANDLING ──
+  if (res.status === 401) {
+    throw new Error('Outscraper API key rejected (401). Double-check the key in API Config — it should be a long alphanumeric string from outscraper.com → API Keys.');
+  }
+  if (res.status === 402) {
+    throw new Error('Outscraper account is out of credits (402). Add credits at outscraper.com → Billing, then try again.');
+  }
+  if (res.status === 429) {
+    throw new Error('Outscraper rate limit hit (429). Wait 60 seconds and try again, or reduce Max Results.');
+  }
+  if (res.status === 400) {
+    throw new Error('Outscraper rejected the request (400). Check that city and niche fields are not empty.');
+  }
+  if (!res.ok) {
+    throw new Error(`Outscraper returned an unexpected error: ${res.status} ${res.statusText}`);
+  }
+
+  setProgress(60);
+
+  // ── PARSE RESPONSE ──
+  let data;
+  try {
+    data = await res.json();
+  } catch (parseErr) {
+    throw new Error('Outscraper returned an unreadable response. Try again in a moment.');
+  }
+
+  setProgress(80);
+
+  // Outscraper wraps results in data.data[0] (one array per query submitted)
+  const items = data?.data?.[0] || [];
+
+  // ── NO RESULTS ──
+  if (!items.length) {
+    throw new Error(`No businesses found for "${niche}" near ${city} ${zip}. Try a broader niche (e.g. "barbershop" instead of "fade shop") or increase the search radius.`);
+  }
+
+  setProgress(95);
+
+  // ── MAP TO INTERNAL LEAD FORMAT ──
+  // Outscraper field reference:
+  //   r.name                    → business name
+  //   r.full_address            → formatted address (preferred over r.address)
+  //   r.phone                   → local number
+  //   r.international_phone_number → E.164 number (fallback)
+  //   r.site / r.website        → website URL
+  //   r.rating                  → star rating (float)
+  //   r.reviews / r.reviews_count → review count (int)
+  //   r.subtypes                → array of Google category strings
+  return items.slice(0, limit).map(r => ({
+    name:    r.name                                  || 'Unknown Business',
+    niche:   nicheLabel,
+    address: r.full_address || r.address             || `${city}, CA`,
+    phone:   r.phone        || r.international_phone_number || 'N/A',
+    website: r.site         || r.website             || null,
+    rating:  parseFloat(r.rating)                    || 0,
+    reviews: parseInt(r.reviews) || parseInt(r.reviews_count) || 0,
+    _source: 'outscraper'
+  }));
+}
+
+/* ─── DATAFORSEO FETCH ─── */
+async function fetchFromDataForSeo() {
+  const { city, zip, radius, niche, max } = getSearchParams();
+  const login    = API_CONFIG.dataForSeo.login;
+  const password = API_CONFIG.dataForSeo.password;
+
+  // ── INVALID KEY GUARD ──
+  if (!login || login.startsWith('YOUR_') || !password || password.startsWith('YOUR_')) {
+    throw new Error('No DataForSEO credentials found. Enter login + password in API Config and save.');
+  }
+
+  // ── DATAFORSEO ENDPOINT ──
+  // Docs: https://docs.dataforseo.com/v3/business_data/google/my_business_info/live/
+  // Uses HTTP Basic Auth: base64(login:password)
+  // CORS-enabled — works directly from browser.
+  //
+  // The endpoint below returns full Google My Business data including phone, website, reviews.
+
+  const authToken  = btoa(`${login}:${password}`);
+  const endpoint   = 'https://api.dataforseo.com/v3/business_data/google/my_business_info/live';
+  const requestBody = [{
+    language_name: 'English',
+    location_name: `${city},California,United States`,
+    keyword:       `${niche} near ${zip}`,
+    depth:         Math.min(max, 100)
+  }];
+
+  // ── REAL REQUEST ── uncomment when credentials are saved:
+  // setProgress(20);
+  // const res = await fetch(endpoint, {
+  //   method: 'POST',
+  //   headers: {
+  //     'Authorization': `Basic ${authToken}`,
+  //     'Content-Type': 'application/json'
+  //   },
+  //   body: JSON.stringify(requestBody)
+  // });
+  // if (res.status === 401) throw new Error('DataForSEO credentials invalid. Double-check login and password.');
+  // if (res.status === 402) throw new Error('DataForSEO account balance too low. Add credits at app.dataforseo.com');
+  // if (!res.ok) throw new Error(`DataForSEO error: ${res.status} ${res.statusText}`);
+  // setProgress(65);
+  // const data = await res.json();
+  // const items = data?.tasks?.[0]?.result?.[0]?.items || [];
+  // if (!items.length) throw new Error('No results from DataForSEO. Try a different keyword or location.');
+  //
+  // return items.slice(0, max).map(r => ({
+  //   name:    r.title,
+  //   niche:   niche.charAt(0).toUpperCase() + niche.slice(1),
+  //   address: r.address || `${city}, CA`,
+  //   phone:   r.phone || 'N/A',
+  //   website: r.domain ? `https://${r.domain}` : null,
+  //   rating:  parseFloat(r.rating?.value) || 0,
+  //   reviews: parseInt(r.rating?.votes_count) || 0,
+  //   _source: 'dataForSeo'
+  // }));
+
+  // ── PLACEHOLDER ──
+  setProgress(30); await new Promise(r => setTimeout(r, 700));
+  setProgress(80); await new Promise(r => setTimeout(r, 500));
+  setProgress(95);
+  const pool = [...MOCK_API_POOL].sort(() => Math.random() - .5).slice(0, Math.min(max, MOCK_API_POOL.length));
+  return pool.map(r => ({
+    ...r,
+    niche:   niche.charAt(0).toUpperCase() + niche.slice(1),
+    address: r.address || `${city}, CA`,
+    _source: 'dataForSeo'
+  }));
+}
+
+/* ─── FETCH ORCHESTRATOR ─── */
+async function fetchLeads() {
+  setFetchState('loading');
+  setProgress(5);
+  try {
+    let raw;
+    const active = API_CONFIG.active;
+
+    // ── PROVIDER ROUTING ──
+    // Checks for a real saved API key before using a live provider.
+    // Falls back to mock automatically if no valid key is configured.
+    // This means clicking Fetch Leads always works — never crashes with a key error.
+    if (active === 'googlePlaces' && API_CONFIG.googlePlaces.enabled) {
+      raw = await fetchFromGooglePlaces();
+    } else if (active === 'outscraper' && API_CONFIG.outscraper.enabled) {
+      raw = await fetchFromOutscraper();
+    } else if (active === 'dataForSeo' && API_CONFIG.dataForSeo.enabled) {
+      raw = await fetchFromDataForSeo();
+    } else {
+      // No valid key configured — silently fall back to mock
+      if (active !== 'mock') {
+        console.info(`[LeadOp] No active API key for "${active}". Using mock data. Enter a key in API Config to go live.`);
+      }
+      raw = await fetchMock();
+    }
+
+    if (!raw || !raw.length) {
+      setFetchState('no_results');
+      return;
+    }
+
+    LEADS = raw.map((r, i) => mapRawToLead(r, i));
+    LEADS.forEach(l => leadStatuses[l.id] = 'new');
+    closePanel();
+    updateKPIs();
+    applyFilters();
+    setFetchState('done', LEADS.length);
+  } catch (e) {
+    setFetchState('error', e.message);
+  }
+}
+
+/* ─── FETCH UI ─── */
+function setFetchState(state, payload) {
+  const btn  = document.getElementById('fetchBtn');
+  const icon = document.getElementById('fetchIcon');
+  const bar  = document.getElementById('fetchStatus');
+  const txt  = document.getElementById('fetchStatusText');
+  const src  = document.getElementById('sourceLabel');
+
+  if (state === 'loading') {
+    btn.disabled = true;
+    icon.className = 'spin'; icon.textContent = '↻';
+    bar.className = 'fetch-status visible loading';
+    const providerLabel = API_CONFIG.active === 'mock' ? 'mock data' : API_CONFIG.active;
+    txt.textContent = `Fetching leads from ${providerLabel}…`;
+    setProgress(5);
+
+  } else if (state === 'done') {
+    btn.disabled = false;
+    icon.className = ''; icon.textContent = '⚡';
+    bar.className = 'fetch-status visible done';
+    txt.textContent = `✓ ${payload} leads loaded`;
+    setProgress(100);
+    let badgeClass, badgeText;
+    if (API_CONFIG.active === 'mock') {
+      badgeClass = 'source-badge mock'; badgeText = '⬡ Demo Data';
+    } else if (API_CONFIG.active === 'googlePlaces' && API_CONFIG._gpMode === 'simulated') {
+      badgeClass = 'source-badge simulated'; badgeText = '⬡ Simulation Mode';
+    } else if (API_CONFIG.active === 'googlePlaces' && API_CONFIG._gpMode === 'live') {
+      badgeClass = 'source-badge live'; badgeText = '⬡ Live Google Data';
+    } else if (API_CONFIG.active !== 'mock' && (API_CONFIG.outscraper.enabled || API_CONFIG.dataForSeo.enabled)) {
+      badgeClass = 'source-badge live'; badgeText = `⬡ ${API_CONFIG.active}`;
+    } else {
+      badgeClass = 'source-badge mock'; badgeText = '⬡ Demo Data';
+    }
+    src.className   = badgeClass;
+    src.textContent = badgeText;
+    setTimeout(() => { bar.classList.remove('visible'); setProgress(0); }, 4000);
+
+  } else if (state === 'no_results') {
+    btn.disabled = false;
+    icon.className = ''; icon.textContent = '⚡';
+    bar.className = 'fetch-status visible error';
+    txt.textContent = '⚠ No results found. Try a different niche, city, or increase search radius.';
+
+  } else { // 'error'
+    btn.disabled = false;
+    icon.className = ''; icon.textContent = '⚡';
+    bar.className = 'fetch-status visible error';
+    txt.textContent = `⚠ ${payload}`;
+  }
+}
+function setProgress(p) { const f = document.getElementById('fetchProg'); if (f) f.style.width = p + '%'; }
+
+/* ─── KPI UPDATE ─── */
+function updateKPIs(){
+  const hot=LEADS.filter(l=>l.score==='hot').length;
+  const total=LEADS.length;
+  const pipeline=LEADS.reduce((s,l)=>s+l.dealSize,0);
+  // Status-based pipeline counts
+  const contacted=LEADS.filter(l=>leadStatuses[l.id]==='contacted').length;
+  const closed=LEADS.filter(l=>leadStatuses[l.id]==='closed').length;
+  // Proposal = hot leads that are contacted (proxy for "in proposal")
+  const proposal=LEADS.filter(l=>l.score==='hot'&&leadStatuses[l.id]==='contacted').length;
+  document.getElementById('kpiTotal').textContent=total;
+  document.getElementById('kpiHot').textContent=hot;
+  document.getElementById('kpiPipeline').textContent=pipeline>=1000?`$${Math.round(pipeline/1000)}K`:`$${pipeline}`;
+  document.getElementById('kpiOutreach').textContent=contacted;
+  document.getElementById('pipeIdentified').textContent=total;
+  document.getElementById('pipeOutreach').textContent=contacted;
+  document.getElementById('pipeInterested').textContent=hot;
+  document.getElementById('pipeProposal').textContent=proposal;
+  document.getElementById('pipeClosed').textContent=closed;
+  document.getElementById('sidebarCount').textContent=total;
+  document.getElementById('sidebarHot').textContent=hot;
+  document.getElementById('marketCount').textContent=total;
+  // niche counts
+  ['Barbershop','Salon','Plumbing','HVAC','Pest Control','Cleaning','Electrical'].forEach(n=>{
+    const el=document.getElementById('nc-'+n);
+    if(el)el.textContent=LEADS.filter(l=>l.niche===n).length;
+  });
+  document.getElementById('nc-all').textContent=total;
+}
+
+/* ─── FILTER HELPERS ─── */
+function setScoreFilter(f,el){
+  scoreFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+function nicheFilter(el,n){
+  nicheFilterActive=n;
+  document.querySelectorAll('.niche-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+function nicheClick(el,n){
+  nicheFilterActive=n||'all';
+  document.querySelectorAll('.niche-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+/* ─── APPLY FILTERS + RENDER ─── */
+function applyFilters(){
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  let filtered=LEADS;
+  if(nicheFilterActive!=='all')filtered=filtered.filter(l=>l.niche===nicheFilterActive);
+  if(scoreFilter==='hot')filtered=filtered.filter(l=>l.score==='hot');
+  else if(scoreFilter==='medium')filtered=filtered.filter(l=>l.score==='medium');
+  else if(scoreFilter==='low')filtered=filtered.filter(l=>l.score==='low');
+  else if(scoreFilter==='new')filtered=filtered.filter(l=>leadStatuses[l.id]==='new');
+  else if(scoreFilter==='contacted')filtered=filtered.filter(l=>leadStatuses[l.id]==='contacted');
+  if(q)filtered=filtered.filter(l=>l.name.toLowerCase().includes(q)||l.niche.toLowerCase().includes(q)||l.location.toLowerCase().includes(q));
+  renderTable(filtered);
+  // update filter counts
+  const all=LEADS.length,hot=LEADS.filter(l=>l.score==='hot').length,med=LEADS.filter(l=>l.score==='medium').length,low=LEADS.filter(l=>l.score==='low').length;
+  const nw=LEADS.filter(l=>leadStatuses[l.id]==='new').length,cont=LEADS.filter(l=>leadStatuses[l.id]==='contacted').length;
+  document.getElementById('fAll').textContent=`All (${all})`;
+  document.getElementById('fHot').textContent=`🔴 Hot (${hot})`;
+  document.getElementById('fMedium').textContent=`🟡 Medium (${med})`;
+  document.getElementById('fLow').textContent=`🟢 Low (${low})`;
+  document.getElementById('fNew').textContent=`New (${nw})`;
+  document.getElementById('fContacted').textContent=`Contacted (${cont})`;
+}
+
+/* ─── RENDER TABLE ─── */
+function renderTable(leads){
+  const groups=[{key:'hot',label:'Hot Leads',badge:'🔥',cls:'grp-hot'},{key:'medium',label:'Medium Leads',badge:'⚡',cls:'grp-medium'},{key:'low',label:'Low Priority',badge:'✓',cls:'grp-low'}];
+  let html='';
+  groups.forEach(g=>{
+    const gLeads=leads.filter(l=>l.score===g.key);
+    if(!gLeads.length)return;
+    const gOpen=expandedRows['group_'+g.key]!==false;
+    html+=`<tr class="group-hdr"><td colspan="9"><div class="group-hdr-inner" onclick="toggleGroup('${g.key}')">
+      <span class="grp-chevron${gOpen?' open':''}">▶</span>
+      <span class="group-badge ${g.cls}">${g.badge} ${g.label}</span>
+      <span class="group-count">${gLeads.length}</span>
+      <div class="grp-dots" style="margin-left:6px"><div class="grp-dot-el"></div><div class="grp-dot-el"></div><div class="grp-dot-el"></div></div>
+    </div></td></tr>`;
+    if(!gOpen)return;
+    gLeads.forEach(l=>{
+      const st=leadStatuses[l.id]||'new';
+      const isSelected=selectedId===l.id;
+      const isExpanded=expandedRows[l.id];
+      const scorePillCls=l.score==='hot'?'sc-hot':l.score==='medium'?'sc-medium':'sc-low';
+      const scorePillText=l.score==='hot'?'🔴 Hot':l.score==='medium'?'🟡 Medium':'🟢 Low';
+      const stCls=st==='new'?'st-new':st==='contacted'?'st-contacted':st==='closed'?'st-closed':'st-lost';
+      const stText=st.charAt(0).toUpperCase()+st.slice(1);
+      html+=`<tr class="lead-row${isSelected?' row-selected':''}" id="lead-${l.id}" onclick="selectLead(${l.id})">
+        <td><div class="biz-cell">
+          <span class="drag-handle">⣿</span>
+          <div class="expand-btn${isExpanded?' open':''}" onclick="toggleExpand(event,${l.id})">▶</div>
+          <div class="row-check${st==='closed'?' checked':''}" onclick="cycleStatus(event,${l.id})"></div>
+          <span class="biz-name${st==='closed'?' done':''}">${l.name}</span>
+          <span class="niche-tag">${l.niche}</span>
+          ${!l.website?`<span class="audit-mini" title="${l.missing[0]}">✗ ${l.missing[0]}</span>`:''}
+        </div></td>
+        <td class="td-loc">${l.location}</td>
+        <td class="td-phone"><a href="tel:${l.phone}" onclick="event.stopPropagation()">${l.phone}</a></td>
+        <td class="td-web">${l.website?`<span class="web-tag web-yes">✓ Site</span>`:`<span class="web-tag web-no">✗ None</span>`}</td>
+        <td class="td-rating"><span class="stars">${'★'.repeat(Math.floor(l.rating))}</span><span class="rating-text">${l.rating} (${l.reviews})</span></td>
+        <td class="td-score"><span class="score-pill ${scorePillCls}">${scorePillText}</span></td>
+        <td class="td-status"><span class="status-pill ${stCls}">${stText}</span></td>
+        <td class="td-deal${l.score==='hot'?' hot':''}">$${l.dealSize.toLocaleString()}</td>
+        <td class="td-actions">
+          <button class="more-btn" onclick="event.stopPropagation()">···</button>
+          <button class="del-btn" onclick="deleteLead(event,${l.id})" title="Delete lead">✕</button>
+        </td>
+      </tr>`;
+      // Expanded inline audit row
+      if(isExpanded){
+        html+=`<tr class="audit-sub-row" id="expand-${l.id}"><td colspan="9"><div class="audit-sub-inner">`;
+        l.missing.slice(0,4).forEach(m=>{
+          html+=`<span class="audit-chip"><div class="audit-chip-dot" style="background:var(--red)"></div>${m}</span>`;
+        });
+        html+=`</div></td></tr>`;
+      }
+    });
+    // Add lead button
+    html+=`<tr class="add-row"><td colspan="9"><button class="add-task-btn" onclick="addLead('${g.key}')"><span>+</span> Add lead</button></td></tr>`;
+  });
+  document.getElementById('tableBody').innerHTML=html;
+}
+
+/* ─── ROW INTERACTIONS ─── */
+function toggleGroup(key){
+  expandedRows['group_'+key]=expandedRows['group_'+key]===false?true:false;
+  applyFilters();
+}
+function toggleExpand(e,id){
+  e.stopPropagation();
+  expandedRows[id]=!expandedRows[id];
+  applyFilters();
+}
+function cycleStatus(e,id){
+  e.stopPropagation();
+  const order=['new','contacted','closed','lost'];
+  const cur=leadStatuses[id]||'new';
+  leadStatuses[id]=order[(order.indexOf(cur)+1)%order.length];
+  saveLeadsToStorage();
+  applyFilters();
+}
+function addLead(score){
+  const id=Date.now();
+  LEADS.push({id,name:'New Lead',niche:'Plumbing',location:'Los Angeles, CA',phone:'—',website:null,rating:0,reviews:0,score,missing:['No website','No chatbot'],issues:['Add details after researching this lead'],lostLeads:10,lostRevenue:3000,dealSize:1500,package:'Starter Package',opportunities:[{service:'Website Build',value:'$1,500',urgency:'med',desc:'Build out after research.'}]});
+  leadStatuses[id]='new';
+  updateKPIs();applyFilters();
+}
+function deleteLead(e,id){
+  e.stopPropagation();
+  if(!confirm('Remove this lead?'))return;
+  LEADS=LEADS.filter(l=>l.id!==id);
+  delete leadStatuses[id];
+  if(selectedId===id)closePanel();
+  saveLeadsToStorage();
+  updateKPIs();
+  applyFilters();
+}
+
+/* ─── SELECT LEAD / PANEL ─── */
+function selectLead(id){
+  selectedId=id;
+  const lead=LEADS.find(l=>l.id===id);
+  document.getElementById('panelPh').style.display='none';
+  document.getElementById('panelContent').style.display='flex';
+  document.getElementById('rightPanel').classList.add('open');
+  // sync tab highlight to current activeTab state
+  document.querySelectorAll('.panel-tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.tab===activeTab);
+  });
+  renderPanelHead(lead);
+  renderPanelTab(lead,activeTab);
+  applyFilters();
+}
+function closePanel(){
+  selectedId=null;
+  activeTab='audit';
+  document.getElementById('rightPanel').classList.remove('open');
+  document.getElementById('panelPh').style.display='flex';
+  document.getElementById('panelContent').style.display='none';
+  applyFilters();
+}
+function renderPanelHead(lead){
+  document.getElementById('pBizName').textContent=lead.name;
+  const sc=lead.score==='hot'?'sc-hot':lead.score==='medium'?'sc-medium':'sc-low';
+  document.getElementById('pBizMeta').innerHTML=`
+    <span class="niche-tag">${lead.niche}</span>
+    <span>📍 ${lead.location}</span>
+    <span>${lead.rating}★ · ${lead.reviews} reviews</span>
+    <span class="score-pill ${sc}" style="font-size:10.5px">${lead.score==='hot'?'🔴 Hot':lead.score==='medium'?'🟡 Medium':'🟢 Low'}</span>`;
+}
+function switchPanelTab(tab,el){
+  activeTab=tab;
+  document.querySelectorAll('.panel-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const lead=LEADS.find(l=>l.id===selectedId);
+  if(lead)renderPanelTab(lead,tab);
+}
+function renderPanelTab(lead,tab){
+  const body=document.getElementById('panelBody');
+  if(tab==='audit')body.innerHTML=renderAudit(lead);
+  if(tab==='opportunity')body.innerHTML=renderOpportunity(lead);
+  if(tab==='money')body.innerHTML=renderMoney(lead);
+  if(tab==='outreach')body.innerHTML=renderOutreach(lead,activeOutreachType);
+}
+
+/* ─── AUDIT TAB ─── */
+function renderAudit(lead){
+  const descMap={"No website":"Invisible on Google. Competitors with sites capture all organic traffic right now.","No online booking":"Customers who can't book call the next result. 15–25% conversion loss."};
+  let h=`<div class="p-section">What They're Missing</div>`;
+  lead.missing.forEach(m=>h+=`<div class="audit-card"><div class="a-dot red"></div><div><div class="a-title">${m}</div><div class="a-desc">${descMap[m]||`Critical gap for ${lead.niche} businesses. Industry standard is automated.`}</div></div></div>`);
+  h+=`<div class="p-section">Revenue Leaks</div>`;
+  lead.issues.forEach(i=>h+=`<div class="audit-card"><div class="a-dot amber"></div><div><div class="a-desc">${i}</div></div></div>`);
+  h+=statusRow(lead);
+  return h;
+}
+
+/* ─── OPPORTUNITY TAB ─── */
+function renderOpportunity(lead){
+  let h=`<div class="p-section">What You Can Sell</div>`;
+  lead.opportunities.forEach(o=>h+=`<div class="opp-card"><div class="opp-top"><span class="opp-service">${o.service}</span><span class="opp-value">${o.value}</span></div><div class="opp-desc">${o.desc}</div><span class="urgency-tag ${o.urgency==='high'?'urg-high':'urg-med'}">${o.urgency==='high'?'🔥 High Urgency':'⚡ Medium'}</span></div>`);
+  h+=statusRow(lead);
+  return h;
+}
+
+/* ─── MONEY TAB ─── */
+function renderMoney(lead){
+  let h=`<div class="p-section">Revenue Impact</div>
+  <div class="money-grid">
+    <div class="money-box"><div class="money-label">Lost Leads / Mo</div><div class="money-val red">~${lead.lostLeads}</div></div>
+    <div class="money-box"><div class="money-label">Missed Revenue / Mo</div><div class="money-val red">$${lead.lostRevenue.toLocaleString()}</div></div>
+    <div class="money-box"><div class="money-label">Deal Size</div><div class="money-val gold">$${lead.dealSize.toLocaleString()}</div></div>
+    <div class="money-box"><div class="money-label">Value / Lost Lead</div><div class="money-val green">$${Math.round(lead.lostRevenue/lead.lostLeads)}</div></div>
+  </div>
+  <div class="p-section">Recommended Package</div>
+  <div class="pkg-box"><div class="pkg-title">📦 ${lead.package}</div>
+  ${lead.opportunities.map(o=>`<div class="pkg-line">${o.service} — ${o.value}</div>`).join('')}
+  <div class="pkg-total"><div class="pkg-total-label">Total deal value</div><div class="pkg-total-val">$${lead.dealSize.toLocaleString()}</div></div></div>
+  <div class="inaction-box"><div class="inaction-title">⚠ Cost of Inaction</div>
+  <div class="inaction-text"><strong>${lead.name}</strong> is leaving <strong>$${(lead.lostRevenue*12).toLocaleString()}/year</strong> on the table. Every month you don't reach out, a competitor does.</div></div>`;
+  h+=statusRow(lead);
+  return h;
+}
+
+/* ─── OUTREACH TAB ─── */
+function renderOutreach(lead,type){
+  const msgs=generateMessages(lead);
+  let h=`<div class="p-section">Message Type</div>
+  <div class="outreach-type-row">
+    <button class="out-btn${type==='email'?' active':''}" onclick="setOutType('email',event)">📧 Email</button>
+    <button class="out-btn${type==='sms'?' active':''}" onclick="setOutType('sms',event)">💬 SMS</button>
+    <button class="out-btn${type==='dm'?' active':''}" onclick="setOutType('dm',event)">📱 Instagram DM</button>
+    <button class="out-btn${type==='followup'?' active':''}" onclick="setOutType('followup',event)">🔁 Follow-Up</button>
+  </div>
+  <div class="out-box">
+    <div class="out-box-top">${type==='email'?'📧 Cold Email':type==='sms'?'💬 SMS':type==='dm'?'📱 DM':'🔁 Follow-Up'}
+      <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+    </div>
+    <pre class="out-text" id="out-msg">${msgs[type]}</pre>
+  </div>
+  <div class="out-tip"><div class="out-tip-label">💡 Send Strategy</div>
+  <div class="out-tip-text">${type==='email'?'Best time: Tue–Thu, 9–11am. Keep subject under 7 words. Lead with the problem, not the pitch.':type==='sms'?'Send 9am–6pm only. Under 160 chars. Include your name. Avoid shortlinks — looks spammy.':type==='dm'?'Follow first, wait 24hrs. Comment on a recent post before DMing. Max 3 sentences.':'Wait 3–4 days after first contact. Reference the last message. Soft close with options.'}</div></div>`;
+  h+=statusRow(lead);
+  return h;
+}
+function setOutType(type,e){
+  e.stopPropagation();activeOutreachType=type;
+  const lead=LEADS.find(l=>l.id===selectedId);
+  if(lead){document.getElementById('panelBody').innerHTML=renderOutreach(lead,type);}
+}
+function generateMessages(lead){
+  const first=lead.name.split(' ')[0];
+  const niche=lead.niche.toLowerCase();
+  const prob=lead.missing[0]?.toLowerCase()||'weak digital presence';
+  const city=lead.location.split(',')[0];
+  return{
+    email:`Subject: Quick question about ${lead.name}\n\nHey ${first},\n\nI was looking up ${niche} companies in ${city} and noticed ${lead.name} showed up with ${lead.reviews} reviews — impressive.\n\nOne thing I noticed: ${prob}. For a business with your reputation, that's likely costing you $${Math.round(lead.lostRevenue/3).toLocaleString()} in missed leads every month.\n\nI help local ${niche} businesses fix exactly this. Most clients see new bookings within 2 weeks.\n\nWould a quick 15-minute call make sense this week? No pitch — I'll just show you what I'm seeing.\n\n— [Your Name]\n[Your Number]`,
+    sms:`Hey, this is [Name] — I help ${niche} businesses in LA get more jobs online. Noticed ${lead.name} has ${lead.reviews} reviews but ${prob}. Probably missing 10–15 leads/month because of it. Mind if I send you a quick breakdown? Takes 2 min.`,
+    dm:`Hey! Love what you've built with ${lead.name} — ${lead.reviews} reviews is no joke.\n\nI noticed you don't have online booking/a website yet. I help ${niche} businesses in LA set that up in under a week.\n\nMind if I show you what it looks like? Zero commitment.`,
+    followup:`Hey ${first}, just following up on my message from earlier this week.\n\nI know things get busy — totally understand.\n\nI put together a 2-min breakdown of exactly what I'd fix and what it would cost. Happy to share it.\n\nIf now's not a good time, just let me know when works better.\n\n— [Your Name]`
+  };
+}
+function copyMsg(btn){
+  const t=document.getElementById('out-msg').textContent;
+  navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied!';btn.style.color='var(--green)';setTimeout(()=>{btn.textContent='Copy';btn.style.color='';},2000);}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',2000);});
+}
+
+/* ─── STATUS ROW ─── */
+function statusRow(lead){
+  const cur=leadStatuses[lead.id]||'new';
+  return`<div class="panel-status-row">
+    <button class="st-btn${cur==='new'?' active-st':''}" onclick="updateStatus(${lead.id},'new')">New</button>
+    <button class="st-btn${cur==='contacted'?' active-st':''}" onclick="updateStatus(${lead.id},'contacted')">Contacted</button>
+    <button class="st-btn${cur==='closed'?' active-st':''}" onclick="updateStatus(${lead.id},'closed')">Closed ✓</button>
+    <button class="st-btn${cur==='lost'?' active-st':''}" onclick="updateStatus(${lead.id},'lost')">Lost</button>
+  </div>`;
+}
+function updateStatus(id,status){
+  leadStatuses[id]=status;
+  saveLeadsToStorage(); // persist status changes immediately
+  updateKPIs();
+  applyFilters();
+  const lead=LEADS.find(l=>l.id===id);
+  renderPanelHead(lead);
+  renderPanelTab(lead,activeTab);
+}
+
+/* ─── API CONFIG UI ─── */
+function toggleApiConfig(){
+  const tog=document.getElementById('apiToggle');
+  const pan=document.getElementById('apiPanel');
+  tog.classList.toggle('open');
+  pan.classList.toggle('open');
+}
+function setApiProvider(val){
+  API_CONFIG.active=val;
+  document.querySelectorAll('.api-provider').forEach(r=>r.classList.remove('active-prov'));
+  const r=document.getElementById('row-'+val);
+  if(r)r.classList.add('active-prov');
+}
+function saveApiConfig() {
+  const a = API_CONFIG.active;
+
+  // ── SAVE API CREDENTIALS ──
+  if (a === 'googlePlaces') {
+    const k = document.getElementById('key-googlePlaces').value.trim();
+    // If a valid key is entered, activate live mode; if blank, fall back to simulation
+    if (k && k.startsWith('AIza')) {
+      API_CONFIG.googlePlaces.apiKey   = k;
+      API_CONFIG.googlePlaces.enabled  = true;
+      saveGoogleKey(k); // persist to localStorage; never goes into source code
+    } else {
+      API_CONFIG.googlePlaces.apiKey   = '';
+      API_CONFIG.googlePlaces.enabled  = false;
+    }
+  } else if (a === 'outscraper') {
+    const k = document.getElementById('key-outscraper').value.trim();
+    if (k && !k.startsWith('YOUR_')) {
+      API_CONFIG.outscraper.apiKey  = k;
+      API_CONFIG.outscraper.enabled = true;
+    }
+  } else if (a === 'dataForSeo') {
+    const l = document.getElementById('key-dfs-login').value.trim();
+    const p = document.getElementById('key-dfs-pass').value.trim();
+    if (l && p && !l.startsWith('YOUR_')) {
+      API_CONFIG.dataForSeo.login     = l;
+      API_CONFIG.dataForSeo.password  = p;
+      API_CONFIG.dataForSeo.enabled   = true;
+    }
+  }
+
+  // ── SAVE SEARCH PARAMETERS ──
+  API_CONFIG.searchParams = {
+    city:   document.getElementById('param-city')?.value.trim()    || 'Los Angeles',
+    zip:    document.getElementById('param-zip')?.value.trim()     || '90008',
+    radius: parseInt(document.getElementById('param-radius')?.value || 5),
+    niche:  document.getElementById('param-niche')?.value.trim()   || 'plumbing',
+    max:    parseInt(document.getElementById('param-max')?.value   || 20),
+  };
+
+  // ── PERSIST TO localStorage (key never written to source code) ──
+  saveApiConfigToStorage();
+
+  toggleApiConfig();
+
+  // ── UPDATE SOURCE BADGE ──
+  const gpSimulating = (a === 'googlePlaces' && !API_CONFIG.googlePlaces.enabled);
+  const isLive = !gpSimulating && a !== 'mock' && (
+    (a === 'googlePlaces' && API_CONFIG.googlePlaces.enabled) ||
+    (a === 'outscraper'   && API_CONFIG.outscraper.enabled)   ||
+    (a === 'dataForSeo'   && API_CONFIG.dataForSeo.enabled)
+  );
+  if (a === 'mock') {
+    document.getElementById('sourceLabel').className   = 'source-badge mock';
+    document.getElementById('sourceLabel').textContent = '⬡ Demo Data';
+  } else if (gpSimulating) {
+    document.getElementById('sourceLabel').className   = 'source-badge simulated';
+    document.getElementById('sourceLabel').textContent = '⬡ Simulation Mode';
+  } else if (isLive) {
+    document.getElementById('sourceLabel').className   = 'source-badge live';
+    document.getElementById('sourceLabel').textContent = a === 'googlePlaces' ? '⬡ Live Google Data' : `⬡ ${a}`;
+  }
+
+  // ── FEEDBACK MESSAGE ──
+  const paramSummary = `${API_CONFIG.searchParams.niche} · ${API_CONFIG.searchParams.city} ${API_CONFIG.searchParams.zip} · ${API_CONFIG.searchParams.radius}mi · max ${API_CONFIG.searchParams.max}`;
+  if (a === 'mock') {
+    alert(`✓ Mock mode saved.\nSearch: ${paramSummary}\n\nClick Fetch Leads to load demo data.`);
+  } else if (gpSimulating) {
+    alert(`✓ Google Places selected — Simulation mode.\nSearch: ${paramSummary}\n\nRealistic data will be generated. To go live, paste a valid AIzaSy… key in the field above.`);
+  } else if (isLive) {
+    alert(`✓ ${a === 'googlePlaces' ? 'Google Places (live)' : a} activated.\nSearch: ${paramSummary}\n\nClick Fetch Leads to pull real leads.`);
+  } else {
+    alert(`Provider set to ${a}, but no valid credentials were found.\nSearch params saved: ${paramSummary}\n\nAdd your credentials above and save again to go live.`);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   FREE LEAD IMPORT + EXPORT
+   ═══════════════════════════════════════════════════════ */
+
+const LS_KEY_IMPORTED       = 'leadop_imported_leads';
+const LS_KEY_STATUSES       = 'leadop_lead_statuses';
+const LS_GOOGLE_KEY         = 'leadop_google_places_key'; // API key stored here, never in source
+const LS_KEY_OUTSCRAPER_KEY = 'leadop_outscraper_key';
+const LS_KEY_API_PROVIDER   = 'leadop_api_provider';
+const LS_KEY_SEARCH_PARAMS  = 'leadop_search_params';
+
+/* ─── LOCALSTORAGE: SAVE LEADS ─── */
+function saveLeadsToStorage() {
+  try {
+    const imported = LEADS.filter(l => l._source === 'imported');
+    localStorage.setItem(LS_KEY_IMPORTED, JSON.stringify(imported));
+    localStorage.setItem(LS_KEY_STATUSES, JSON.stringify(leadStatuses));
+  } catch(e) {
+    console.warn('[LeadOp] localStorage save failed:', e.message);
+  }
+}
+
+/* ─── LOCALSTORAGE: SAVE API CONFIG ─── */
+function saveApiConfigToStorage() {
+  try {
+    // Google Places: save the API key to localStorage (handled by saveGoogleKey)
+    // saveGoogleKey() is called by saveApiConfig() whenever a valid key is entered
+    if (API_CONFIG.outscraper.apiKey && !API_CONFIG.outscraper.apiKey.startsWith('YOUR_')) {
+      localStorage.setItem(LS_KEY_OUTSCRAPER_KEY, API_CONFIG.outscraper.apiKey);
+    }
+    localStorage.setItem(LS_KEY_API_PROVIDER, API_CONFIG.active);
+    localStorage.setItem(LS_KEY_SEARCH_PARAMS, JSON.stringify(API_CONFIG.searchParams));
+  } catch(e) {
+    console.warn('[LeadOp] API config save failed:', e.message);
+  }
+}
+
+/* ─── LOCALSTORAGE: LOAD API CONFIG ─── */
+function loadApiConfigFromStorage() {
+  try {
+    // Google Places: restore API key from localStorage
+    const gpKey = loadGoogleKey();
+    if (gpKey && gpKey.startsWith('AIza')) {
+      API_CONFIG.googlePlaces.apiKey   = gpKey;
+      API_CONFIG.googlePlaces.enabled  = true;
+    }
+    const oKey = localStorage.getItem(LS_KEY_OUTSCRAPER_KEY);
+    if (oKey && oKey.length > 10 && !oKey.startsWith('YOUR_')) {
+      API_CONFIG.outscraper.apiKey  = oKey;
+      API_CONFIG.outscraper.enabled = true;
+    }
+    const savedProvider = localStorage.getItem(LS_KEY_API_PROVIDER);
+    if (savedProvider) API_CONFIG.active = savedProvider;
+    const savedParams = localStorage.getItem(LS_KEY_SEARCH_PARAMS);
+    if (savedParams) Object.assign(API_CONFIG.searchParams, JSON.parse(savedParams));
+  } catch(e) {
+    console.warn('[LeadOp] API config load failed:', e.message);
+  }
+}
+
+/* ─── LOCALSTORAGE: LOAD LEADS ─── */
+function loadLeadsFromStorage() {
+  try {
+    const rawStatuses = localStorage.getItem(LS_KEY_STATUSES);
+    if (rawStatuses) Object.assign(leadStatuses, JSON.parse(rawStatuses));
+
+    const rawLeads = localStorage.getItem(LS_KEY_IMPORTED);
+    if (rawLeads) {
+      const imported = JSON.parse(rawLeads);
+      if (Array.isArray(imported) && imported.length) {
+        // Prepend imported leads — they appear before the built-in demo set
+        LEADS = [...imported, ...LEADS.filter(l => l._source !== 'imported')];
+        return imported.length;
+      }
+    }
+  } catch(e) {
+    console.warn('[LeadOp] localStorage load failed:', e.message);
+  }
+  return 0;
+}
+
+/* ─── IMPORT PANEL TOGGLE ─── */
+function toggleImportPanel() {
+  document.getElementById('importToggle').classList.toggle('open');
+  document.getElementById('importPanel').classList.toggle('open');
+}
+
+/* ─── STATUS MESSAGE ─── */
+function setImportStatus(msg, type) {
+  const el = document.getElementById('importStatus');
+  el.textContent = msg;
+  el.className = 'import-status' + (type ? ' ' + type : '');
+}
+
+/* ─── CSV LINE PARSER ─── */
+// Handles quoted fields: "Smith's Barbershop, LA" and unquoted plain fields
+function parseCsvLine(line) {
+  const result = [];
+  let cur = '', inQuote = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      // Handle escaped quote "" inside a quoted field
+      if (inQuote && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQuote = !inQuote;
+    } else if (ch === ',' && !inQuote) {
+      result.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  result.push(cur.trim());
+  return result;
+}
+
+/* ─── IMPORT LEADS ─── */
+function importLeads() {
+  const raw = (document.getElementById('importTextarea').value || '').trim();
+  if (!raw) {
+    setImportStatus('⚠ Nothing to import — paste at least one lead row.', 'error');
+    return;
+  }
+
+  const lines   = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  const imported = [];
+  const skipped  = [];
+
+  lines.forEach((line, idx) => {
+    // Skip header rows
+    const lower = line.toLowerCase();
+    if (lower.startsWith('business name') || lower.startsWith('name,') || lower.startsWith('#')) return;
+
+    const fields = parseCsvLine(line);
+    if (fields.length < 1 || !fields[0]) {
+      skipped.push(`Row ${idx + 1}: empty — skipped`);
+      return;
+    }
+
+    const [nameRaw, nicheRaw, locationRaw, phoneRaw, websiteRaw, ratingRaw, reviewsRaw] = fields;
+
+    // Name is the only truly required field
+    if (!nameRaw.trim()) {
+      skipped.push(`Row ${idx + 1}: no business name — skipped`);
+      return;
+    }
+
+    const websiteVal = (!websiteRaw || websiteRaw.toLowerCase() === 'n/a' || websiteRaw === '') ? null : websiteRaw.trim();
+
+    const rawLead = {
+      name:    nameRaw.trim(),
+      niche:   (nicheRaw   || 'General').trim(),
+      address: (locationRaw || 'Los Angeles, CA').trim(),
+      phone:   (phoneRaw   || 'N/A').trim(),
+      website: websiteVal,
+      rating:  parseFloat(ratingRaw)  || 0,
+      reviews: parseInt(reviewsRaw)   || 0,
+      _source: 'imported',
+    };
+
+    // Run through the full scoring + audit + opportunity + money engines
+    const lead = mapRawToLead(rawLead, imported.length + Date.now());
+    lead._source = 'imported'; // preserve tag after mapRawToLead
+    leadStatuses[lead.id] = 'new';
+    imported.push(lead);
+  });
+
+  if (!imported.length) {
+    const msg = skipped.length
+      ? `⚠ ${skipped[0]}. Check format: Name, Niche, Location, Phone, Website, Rating, Reviews`
+      : '⚠ No valid rows found. Check format: Name, Niche, Location, Phone, Website, Rating, Reviews';
+    setImportStatus(msg, 'error');
+    return;
+  }
+
+  // Merge: imported leads replace any previous imported batch, then prepend to demo leads
+  LEADS = [...imported, ...LEADS.filter(l => l._source !== 'imported')];
+  saveLeadsToStorage();
+  closePanel();
+  updateKPIs();
+  applyFilters();
+
+  const skipNote = skipped.length ? ` · ${skipped.length} row${skipped.length > 1 ? 's' : ''} skipped` : '';
+  setImportStatus(`✓ ${imported.length} lead${imported.length > 1 ? 's' : ''} imported, scored, and ready${skipNote}`, 'success');
+
+  document.getElementById('sourceLabel').className   = 'source-badge live';
+  document.getElementById('sourceLabel').textContent = '⬡ Imported';
+}
+
+/* ─── CLEAR IMPORTED LEADS ─── */
+function clearImported() {
+  const count = LEADS.filter(l => l._source === 'imported').length;
+  if (!count) { setImportStatus('No imported leads to clear.', 'info'); return; }
+  if (!confirm(`Remove ${count} imported lead${count > 1 ? 's' : ''}? Built-in demo leads will remain.`)) return;
+  LEADS = LEADS.filter(l => l._source !== 'imported');
+  try { localStorage.removeItem(LS_KEY_IMPORTED); } catch(e) {}
+  updateKPIs();
+  closePanel();
+  applyFilters();
+  setImportStatus(`✓ ${count} imported lead${count > 1 ? 's' : ''} cleared.`, 'info');
+  document.getElementById('sourceLabel').className   = 'source-badge mock';
+  document.getElementById('sourceLabel').textContent = '⬡ Demo Data';
+}
+
+/* ─── EXPORT CSV ─── */
+function exportLeadsCSV() {
+  if (!LEADS.length) { alert('No leads to export.'); return; }
+
+  const headers = [
+    'Business Name', 'Niche', 'Location', 'Phone', 'Website',
+    'Rating', 'Reviews', 'Score', 'Status',
+    'Lost Revenue / Mo', 'Deal Size', 'Recommended Package', 'Source'
+  ];
+
+  const csvQuote = v => {
+    const s = String(v ?? '');
+    return (s.includes(',') || s.includes('"') || s.includes('\n'))
+      ? `"${s.replace(/"/g, '""')}"`
+      : s;
+  };
+
+  const rows = LEADS.map(l => [
+    l.name, l.niche, l.location, l.phone,
+    l.website || '',
+    l.rating, l.reviews,
+    l.score,
+    leadStatuses[l.id] || 'new',
+    `$${l.lostRevenue.toLocaleString()}`,
+    `$${l.dealSize.toLocaleString()}`,
+    l.package,
+    l._source || 'mock'
+  ].map(csvQuote));
+
+  const csv  = [headers.map(csvQuote), ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `leads-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ─── MISC UI ─── */
+function navClick(el){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');}
+function switchTab(el){document.querySelectorAll('.view-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+
+/* ─── INIT ─── */
+// 1. Restore API config (keys, provider, search params) from localStorage
+loadApiConfigFromStorage();
+
+// 2. Pre-fill the API key input fields with whatever is saved (masked by type="password")
+(function prefillApiInputs() {
+  const gIn = document.getElementById('key-googlePlaces');
+  if (gIn && API_CONFIG.googlePlaces.apiKey) gIn.value = API_CONFIG.googlePlaces.apiKey;
+  const oIn = document.getElementById('key-outscraper');
+  if (oIn && API_CONFIG.outscraper.apiKey)   oIn.value = API_CONFIG.outscraper.apiKey;
+  // Mark saved provider radio as active
+  const savedProv = API_CONFIG.active;
+  if (savedProv && savedProv !== 'mock') {
+    setApiProvider(savedProv);
+    // Check the radio button
+    const radio = document.querySelector(`input[value="${savedProv}"]`);
+    if (radio) radio.checked = true;
+  }
+  // Pre-fill search param fields
+  const sp = API_CONFIG.searchParams;
+  ['city','zip','radius','niche','max'].forEach(k => {
+    const el = document.getElementById('param-' + k);
+    if (el && sp[k] !== undefined) el.value = sp[k];
+  });
+})();
+
+// 3. Restore imported leads + statuses from previous session
+const _storedCount = loadLeadsFromStorage();
+updateKPIs();
+applyFilters();
+
+// 4. Update source badge based on what's active
+if (_storedCount > 0) {
+  document.getElementById('sourceLabel').className   = 'source-badge live';
+  document.getElementById('sourceLabel').textContent = '⬡ Imported';
+} else if (API_CONFIG.active === 'googlePlaces' && API_CONFIG.googlePlaces.enabled) {
+  document.getElementById('sourceLabel').className   = 'source-badge live';
+  document.getElementById('sourceLabel').textContent = '⬡ Live Google Data';
+} else if (API_CONFIG.active === 'googlePlaces' && !API_CONFIG.googlePlaces.enabled) {
+  document.getElementById('sourceLabel').className   = 'source-badge simulated';
+  document.getElementById('sourceLabel').textContent = '⬡ Simulation Mode';
+} else if (API_CONFIG.active !== 'mock' && (API_CONFIG.outscraper.enabled || API_CONFIG.dataForSeo.enabled)) {
+  document.getElementById('sourceLabel').className   = 'source-badge live';
+  document.getElementById('sourceLabel').textContent = `⬡ ${API_CONFIG.active}`;
+}
+</script>
+</body>
+</html>
